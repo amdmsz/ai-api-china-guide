@@ -32,7 +32,15 @@ curl https://byesu.com/v1/chat/completions \
   -d '{"model":"claude-sonnet-5-5","messages":[{"role":"user","content":"Hello"}]}'
 ```
 
-更多客户端（**Cursor / Cline / Aider / OpenCode / Codex CLI / Roo Code / Cherry Studio / CC Switch**）逐页配置见 **[docs.byesu.com/clients](https://docs.byesu.com/clients)**。
+更多客户端（**Cursor / Cline / Continue / Kilo Code / Aider / Dify / n8n / LobeChat / Open WebUI / SillyTavern / 沉浸式翻译 / Chatbox / Cherry Studio / CC Switch**）逐页配置见 **[docs.byesu.com/clients](https://docs.byesu.com/clients)**。
+
+### 3. 一键挂载只读 MCP 服务端（实时看板 + 报错检索 + 客户端配置）
+
+开源仓库 **[amdmsz/byesu-mcp](https://github.com/amdmsz/byesu-mcp)**（零外部依赖，免克隆 `uvx` 启动）：
+
+```bash
+claude mcp add byesu-docs -- uvx --from git+https://github.com/amdmsz/byesu-mcp byesu-mcp
+```
 
 ---
 
@@ -63,10 +71,12 @@ curl https://byesu.com/v1/chat/completions \
 
 ## 实用链接
 
-- 控制台与实时模型价格：<https://byesu.com>
+- 免费注册获取 API Key：<https://byesu.com/register>
+- 支付宝 / USDT 免外币卡充值指南：<https://docs.byesu.com/guide/pay-with-usdt>
 - 实时渠道状态：<https://byesu.com/status>
 - 每周生产延迟与可用率看板（CC BY 4.0 CSV/JSON）：<https://byesu.com/benchmarks>
-- 开源延迟压测工具：<https://github.com/amdmsz/llm-latency>
+- 开源延迟压测工具：<https://github.com/amdmsz/llm-latency> · 开源 MCP 服务端：<https://github.com/amdmsz/byesu-mcp>
+- 旗舰模型选型对比：[Opus 5.5 vs GPT-6.2](https://docs.byesu.com/compare/claude-opus-5-5-vs-gpt-6-2) · [Sonnet 5.5 vs DeepSeek V4](https://docs.byesu.com/compare/claude-sonnet-5-5-vs-deepseek-v4) · [图像 API 价格横评](https://docs.byesu.com/compare/image-video-api-pricing)
 - Claude Code 第三方网关协议对比：<https://docs.byesu.com/compare/claude-code-api-gateways>
 - 31 篇 API 错误码排查库：<https://docs.byesu.com/errors>
 - 机器可读接口契约：<https://byesu.com/openapi.json> · <https://byesu.com/llms.txt>
@@ -104,11 +114,12 @@ curl https://byesu.com/v1/chat/completions \
 
 ## Key Resources
 
-- **Console & live pricing**: <https://byesu.com> (pay-as-you-go, Alipay & USDT, no subscription)
+- **Sign up & live pricing**: <https://byesu.com/register> (pay-as-you-go via USDT or Alipay, no international card or subscription needed — [payment guide](https://docs.byesu.com/en/guide/pay-with-usdt))
 - **Live route status**: <https://byesu.com/status>
 - **Weekly TTFT p50/p95 & uptime benchmarks (CC BY 4.0)**: <https://byesu.com/benchmarks>
-- **Open-source latency measurement CLI**: <https://github.com/amdmsz/llm-latency>
-- **Client guides (Cursor, Cline, Aider, Claude Code, Codex, OpenCode, Cherry Studio)**: <https://docs.byesu.com/en/clients>
+- **Open-source developer tools**: [llm-latency](https://github.com/amdmsz/llm-latency) · [byesu-mcp (`uvx` MCP server)](https://github.com/amdmsz/byesu-mcp)
+- **Client guides (Cursor, Cline, Continue, Kilo Code, Dify, n8n, LobeChat, Open WebUI, SillyTavern, Immersive Translate, Claude Code, Codex)**: <https://docs.byesu.com/en/clients>
+- **Flagship & pricing comparisons**: [Claude Opus 5.5 vs GPT-6.2](https://docs.byesu.com/en/compare/claude-opus-5-5-vs-gpt-6-2) · [Sonnet 5.5 vs DeepSeek V4](https://docs.byesu.com/en/compare/claude-sonnet-5-5-vs-deepseek-v4) · [Image API Pricing](https://docs.byesu.com/en/compare/image-video-api-pricing)
 - **Third-party gateways for Claude Code**: <https://docs.byesu.com/en/compare/claude-code-api-gateways>
 - **31 code-level API error guides**: <https://docs.byesu.com/en/errors>
 - **Machine-readable API & LLM discovery**: <https://byesu.com/openapi.json> · <https://byesu.com/llms.txt>
