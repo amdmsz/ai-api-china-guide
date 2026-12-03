@@ -32,7 +32,9 @@ curl https://byesu.com/v1/chat/completions \
   -d '{"model":"claude-sonnet-5-5","messages":[{"role":"user","content":"Hello"}]}'
 ```
 
-更多客户端（**Cursor / Cline / Continue / Kilo Code / Aider / Dify / n8n / LobeChat / Open WebUI / SillyTavern / 沉浸式翻译 / Chatbox / Cherry Studio / CC Switch**）逐页配置见 **[docs.byesu.com/clients](https://docs.byesu.com/clients)**。
+也可以一行命令跑 5 秒双协议连通自检：`curl -fsSL https://docs.byesu.com/setup/test.sh | bash -s -- sk-YOUR_TOKEN`
+
+更多客户端与后端 SDK（**Cursor / Cline / Continue / Kilo Code / Aider / Dify / n8n / LobeChat / Open WebUI / SillyTavern / Vercel AI SDK / LangChain / OpenAI Agents SDK / LlamaIndex / PydanticAI / 沉浸式翻译 / Chatbox / Cherry Studio / CC Switch**）逐页配置见 **[docs.byesu.com/clients](https://docs.byesu.com/clients)**，也可使用 **[一键客户端配置生成器](https://docs.byesu.com/tools/config-generator)**。
 
 ### 3. 一键挂载只读 MCP 服务端（实时看板 + 报错检索 + 客户端配置）
 
@@ -54,8 +56,8 @@ claude mcp add byesu-docs -- uvx --from git+https://github.com/amdmsz/byesu-mcp 
 | **xAI / DeepSeek / 智谱 / 月之暗面** | `grok-4.7`、`deepseek-v4-pro`、`deepseek-v4.1-flash`、`glm-5.3`、`kimi-k3` | `glm-5.3` / `kimi-k3` 需分别在 `Glm` / `Kimi` 分组创建令牌 |
 | **图像生成（`media` 分组）** | `gpt-image-2`（$0.009/张）、`gpt-image-2.5`（$0.009/张）、`gemini-3.0-pro-image-ultra`（$0.009/张）、`gemini-nano-banana-2.1-ultra`（$0.008/张）、`gemini-3.1-flash-image-ultra`（$0.007/张） | 1K / 2K / 4K 同价；图像请求失败一般不计费，可联系客服处理 |
 
-- 完整在售清单与规格核对：**[docs.byesu.com/models](https://docs.byesu.com/models)**
-- 计费规则与提示词缓存计算器：**[docs.byesu.com/pricing](https://docs.byesu.com/pricing)** · **[成本计算器](https://docs.byesu.com/tools/token-cost-calculator)**
+- 完整在售清单与规格核对：**[docs.byesu.com/models](https://docs.byesu.com/models)** · **[图像 API 按张批发价](https://docs.byesu.com/wholesale)**
+- 交互式工具：**[Token 成本计算器](https://docs.byesu.com/tools/token-cost-calculator)** · **[生图批量省钱计算器](https://docs.byesu.com/tools/image-cost-calculator)** · **[一键配置生成器](https://docs.byesu.com/tools/config-generator)** · **[实时模型选型罗盘](https://docs.byesu.com/tools/model-selector)**
 
 ---
 
