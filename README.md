@@ -78,7 +78,8 @@ claude mcp add byesu-docs -- uvx --from git+https://github.com/amdmsz/byesu-mcp 
 - 实时渠道状态：<https://byesu.com/status>
 - 每周生产延迟与可用率看板（CC BY 4.0 CSV/JSON）：<https://byesu.com/benchmarks>
 - 开源延迟压测工具：<https://github.com/amdmsz/llm-latency> · 开源 MCP 服务端：<https://github.com/amdmsz/byesu-mcp>
-- 旗舰模型选型对比：[Opus 5.5 vs GPT-6.2](https://docs.byesu.com/compare/claude-opus-5-5-vs-gpt-6-2) · [Sonnet 5.5 vs DeepSeek V4](https://docs.byesu.com/compare/claude-sonnet-5-5-vs-deepseek-v4) · [图像 API 价格横评](https://docs.byesu.com/compare/image-video-api-pricing)
+- 旗舰模型与编程工具对比：[Opus 5.5 vs GPT-6.2](https://docs.byesu.com/compare/claude-opus-5-5-vs-gpt-6-2) · [GPT-6.2 vs DeepSeek V4](https://docs.byesu.com/compare/gpt-6-2-vs-deepseek-v4) · [Sonnet 5.5 vs DeepSeek V4](https://docs.byesu.com/compare/claude-sonnet-5-5-vs-deepseek-v4) · [Cursor vs Claude Code vs Cline](https://docs.byesu.com/compare/cursor-vs-claude-code-vs-cline) · [图像 API 价格横评](https://docs.byesu.com/compare/image-video-api-pricing)
+- 迁移与工程深度：[12 月 11 日 OpenAI GPT-5 / o3-pro 停服迁移](https://docs.byesu.com/guide/openai-gpt-5-o3-shutdown-2026-12-11) · [Claude 5 分钟 vs GPT-6.2 30 分钟提示词缓存盈亏分析](https://docs.byesu.com/articles/claude-5m-vs-gpt-30m-prompt-cache-ttl)
 - Claude Code 第三方网关协议对比：<https://docs.byesu.com/compare/claude-code-api-gateways>
 - 31 篇 API 错误码排查库：<https://docs.byesu.com/errors>
 - 机器可读接口契约：<https://byesu.com/openapi.json> · <https://byesu.com/llms.txt>
@@ -121,7 +122,8 @@ curl https://byesu.com/v1/chat/completions \
 - **Weekly TTFT p50/p95 & uptime benchmarks (CC BY 4.0)**: <https://byesu.com/benchmarks>
 - **Open-source developer tools**: [llm-latency](https://github.com/amdmsz/llm-latency) · [byesu-mcp (`uvx` MCP server)](https://github.com/amdmsz/byesu-mcp)
 - **Client guides (Cursor, Cline, Continue, Kilo Code, Dify, n8n, LobeChat, Open WebUI, SillyTavern, Immersive Translate, Claude Code, Codex)**: <https://docs.byesu.com/en/clients>
-- **Flagship & pricing comparisons**: [Claude Opus 5.5 vs GPT-6.2](https://docs.byesu.com/en/compare/claude-opus-5-5-vs-gpt-6-2) · [Sonnet 5.5 vs DeepSeek V4](https://docs.byesu.com/en/compare/claude-sonnet-5-5-vs-deepseek-v4) · [Image API Pricing](https://docs.byesu.com/en/compare/image-video-api-pricing)
+- **Flagship & BYOK comparisons**: [Claude Opus 5.5 vs GPT-6.2](https://docs.byesu.com/en/compare/claude-opus-5-5-vs-gpt-6-2) · [GPT-6.2 vs DeepSeek V4](https://docs.byesu.com/en/compare/gpt-6-2-vs-deepseek-v4) · [Sonnet 5.5 vs DeepSeek V4](https://docs.byesu.com/en/compare/claude-sonnet-5-5-vs-deepseek-v4) · [Cursor vs Claude Code vs Cline](https://docs.byesu.com/en/compare/cursor-vs-claude-code-vs-cline) · [Image API Pricing](https://docs.byesu.com/en/compare/image-video-api-pricing)
+- **Migration & caching deep dives**: [OpenAI Dec 11 Shutdown Migration (`gpt-5` / `o3-pro` → `gpt-6.2-sol`)](https://docs.byesu.com/en/guide/openai-gpt-5-o3-shutdown-2026-12-11) · [Claude 5m vs GPT-6.2 30m Prompt Cache TTL Break-Even](https://docs.byesu.com/en/articles/claude-5m-vs-gpt-30m-prompt-cache-ttl)
 - **Third-party gateways for Claude Code**: <https://docs.byesu.com/en/compare/claude-code-api-gateways>
 - **31 code-level API error guides**: <https://docs.byesu.com/en/errors>
 - **Machine-readable API & LLM discovery**: <https://byesu.com/openapi.json> · <https://byesu.com/llms.txt>
