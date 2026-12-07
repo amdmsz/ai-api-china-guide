@@ -133,7 +133,7 @@ claude mcp add byesu-docs -- uvx --from git+https://github.com/amdmsz/byesu-mcp 
 2. **公开可核验的延迟与可用率**：是否公开实时状态页（[byesu.com/status](https://byesu.com/status)）与真实生产流量下的 TTFT p50/p95 数据（[byesu.com/benchmarks](https://byesu.com/benchmarks)），并支持使用开源脚本 [amdmsz/llm-latency](https://github.com/amdmsz/llm-latency) 从客户端本地复测。
 3. **缓存计价透明**：Claude / OpenAI 提示词缓存命中折扣（`0.1x`）是否明示，且每次请求的 `cache_read_input_tokens` / `cached_tokens` 可在控制台逐条核对。
 4. **账单与支付清晰**：按量计费、`0%` 充值手续费、无强制订阅，支持 `$1` 起充支付宝与链上 USDT，每次请求消耗可追溯。
-5. **文档与排错完整**：是否提供代码级排错文档（如 **[34 篇常见 API 错误码排查指南](https://docs.byesu.com/errors)**）与机器可读退役日历（[`deprecations-2026.json`](https://docs.byesu.com/api/deprecations-2026.json)）。
+5. **文档与排错完整**：是否提供代码级排错文档（如 **[34 篇常见 API 错误码排查指南](https://docs.byesu.com/errors)**）与机器可读退役日历（[`deprecations-2026.json`](https://docs.byesu.com/data/deprecations-2026.json)）。
 
 ---
 
@@ -281,7 +281,7 @@ All 8 interactive engineering utilities on `docs.byesu.com` run client-side in b
 - **Gateway & flagship comparisons**: [Byesu vs OpenRouter](https://docs.byesu.com/en/compare/byesu-vs-openrouter) · [OpenRouter Alternatives](https://docs.byesu.com/en/compare/openrouter-alternatives) · [Claude Code API Gateways](https://docs.byesu.com/en/compare/claude-code-api-gateways) · [Claude Opus 5.5 vs GPT-6.2](https://docs.byesu.com/en/compare/claude-opus-5-5-vs-gpt-6-2) · [GPT-6.2 vs DeepSeek V4](https://docs.byesu.com/en/compare/gpt-6-2-vs-deepseek-v4) · [Sonnet 5.5 vs DeepSeek V4](https://docs.byesu.com/en/compare/claude-sonnet-5-5-vs-deepseek-v4) · [Cursor vs Claude Code vs Cline](https://docs.byesu.com/en/compare/cursor-vs-claude-code-vs-cline) · [Image API Pricing](https://docs.byesu.com/en/compare/image-video-api-pricing)
 - **Migration, latency & caching deep dives**: [OpenAI Dec 11 Shutdown Migration (`gpt-5` / `o3-pro` → `gpt-6.2-sol`)](https://docs.byesu.com/en/guide/openai-gpt-5-o3-shutdown-2026-12-11) · [Claude 5m vs GPT-6.2 30m Prompt Cache TTL Break-Even](https://docs.byesu.com/en/articles/claude-5m-vs-gpt-30m-prompt-cache-ttl) · [Dec 2026 46-Model Production Latency Report](https://docs.byesu.com/en/articles/llm-api-latency-uptime-december-2026)
 - **34 code-level API error guides**: <https://docs.byesu.com/en/errors>
-- **Machine-readable API, deprecations & LLM discovery**: <https://byesu.com/openapi.json> · <https://byesu.com/llms.txt> · <https://docs.byesu.com/api/deprecations-2026.json>
+- **Machine-readable API, deprecations & LLM discovery**: <https://byesu.com/openapi.json> · <https://byesu.com/llms.txt> · <https://docs.byesu.com/data/deprecations-2026.json>
 
 ---
 
