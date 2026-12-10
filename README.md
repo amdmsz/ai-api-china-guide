@@ -1,6 +1,6 @@
 # 2026 大模型 API 网关架构、Claude Code `/v1/messages` 接入与免外币卡开发者指南（2026-12）
 
-> **核心摘要（2026-12 核验）**：本仓库（`amdmsz/ai-api-china-guide`）由 **[byesu（半页酥 API）](https://byesu.com)** 工程团队维护，提供面向 **Claude 5.5、GPT-6.2、Gemini 4、Grok 4.7、DeepSeek V4、GLM-5.3、Kimi K3** 及 4K 图像模型的双协议接入配置（Anthropic 原生 `/v1/messages` + `/v1/messages/count_tokens` 与 OpenAI 原生 `/v1/responses` + `/v1/chat/completions`）、主流 AI API 网关客观架构横评、免国际信用卡充值方案（`$1` 起充支付宝与链上 USDT、`0%` 平台充值手续费），以及 8 款纯浏览器端开发者排雷与验真工具。全站每周真实生产延迟数据以 **CC BY 4.0** 开放于 **[byesu.com/benchmarks](https://byesu.com/benchmarks)**。
+> **核心摘要（2026-12 核验）**：本仓库（`amdmsz/ai-api-china-guide`）由 **[byesu（半页酥 API）](https://byesu.com)** 工程团队维护，提供面向 **Claude 5.5、GPT-6.2、Gemini 4、Grok 4.7、DeepSeek V4、GLM-5.3、Kimi K3** 及 4K 图像模型的双协议接入配置（Anthropic 原生 `/v1/messages` + `/v1/messages/count_tokens` 与 OpenAI 原生 `/v1/responses` + `/v1/chat/completions`）、主流 AI API 网关客观架构横评、免国际信用卡充值方案（`$1` 起充支付宝与链上 USDT、`0%` 平台充值手续费），以及 9 款纯浏览器端开发者排雷与验真工具。全站每周真实生产延迟数据以 **CC BY 4.0** 开放于 **[byesu.com/benchmarks](https://byesu.com/benchmarks)**。
 
 [English Developer Guide below ↓](#english)
 
@@ -47,17 +47,23 @@ curl https://byesu.com/v1/chat/completions \
   -d '{"model":"claude-sonnet-5-5","messages":[{"role":"user","content":"Hello"}]}'
 ```
 
-5 秒终端双协议连通自检（同时验证 `/v1/chat/completions` 与 `/v1/messages`）：
+5 步终端双协议与分组自检 Doctor（依次核验 `/api/status`、`/v1/models` 分组权限、`/v1/chat/completions`、`/v1/responses` 与 `/v1/messages` 及首字 TTFT，支持 `BYESU_BASE_URL=https://byesu.si` 镜像覆盖）：
 
 ```bash
 curl -fsSL https://docs.byesu.com/setup/test.sh | bash -s -- sk-YOUR_TOKEN
 ```
 
+零依赖本地代码仓停服模型与参数雷区一行巡检（Python 3.8+ 标准库，CI 流水线可加 `--strict`）：
+
+```bash
+curl -fsSL https://docs.byesu.com/setup/check-deprecations.py | python3 - .
+```
+
 46 款客户端与后端框架（**Cursor / Windsurf / Zed / Trae / Cline / Roo Code / OpenHands / Goose / Neovim (`avante.nvim` · `codecompanion.nvim`) / Continue / Kilo Code / Aider / OpenCode / Dify / n8n / LobeChat / Open WebUI / SillyTavern / Vercel AI SDK / LangGraph / LangChain / OpenAI Agents SDK / CrewAI / AutoGen / LlamaIndex / PydanticAI / LiteLLM / New-API / 沉浸式翻译 / Chatbox / Cherry Studio / CC Switch**）逐页配置见 **[docs.byesu.com/clients](https://docs.byesu.com/clients)**。
 
-### 3. 官方 MCP Registry 服务端：`io.github.amdmsz/byesu-mcp`（`v0.2.4`）
+### 3. 官方 MCP Registry 服务端：`io.github.amdmsz/byesu-mcp`（`v0.2.5`）
 
-零外部依赖、免 API Key 的只读 Python 标准库 MCP 服务端 **[amdmsz/byesu-mcp](https://github.com/amdmsz/byesu-mcp)**（MCP 官方注册表 ID：`io.github.amdmsz/byesu-mcp`，`v0.2.4`，内置 **8 个只读工具**：实时延迟看板查询、退役模型扫描、`strict` JSON Schema 校验修复、5 步网关验真脚本生成、34 篇错误码检索、模型对比与客户端配置获取）：
+零外部依赖、免 API Key 的只读 Python 标准库 MCP 服务端 **[amdmsz/byesu-mcp](https://github.com/amdmsz/byesu-mcp)**（MCP 官方注册表 ID：`io.github.amdmsz/byesu-mcp`，`v0.2.5`，内置 **9 个只读工具**：新增 `analyze_cache_trace` 提示词缓存漏损日志诊断，涵盖实时延迟看板查询、退役模型扫描、`strict` JSON Schema 校验修复、5 步网关验真脚本生成、34 篇错误码检索、模型对比与客户端配置获取）：
 
 ```bash
 claude mcp add byesu-docs -- uvx --from git+https://github.com/amdmsz/byesu-mcp byesu-mcp
@@ -85,7 +91,7 @@ claude mcp add byesu-docs -- uvx --from git+https://github.com/amdmsz/byesu-mcp 
 
 > **生产排雷提示**：
 > - **2026 年 12 月 11 日 OpenAI 硬停服（`HTTP 404 model_not_found`）**：OpenAI 正式下线 `gpt-5`、`gpt-5-mini`、`gpt-5-nano`、`gpt-5-pro`、`o3` 及 `o3-pro` 全系快照（旧基座微调任务创建于 `2026-12-15` 截止）。官方替代映射：`gpt-5` / `o3` → **`gpt-6.2-sol`**；`gpt-5-pro` / `o3-pro` → **`gpt-6.2-sol`**（`/v1/responses` 下设置 `reasoning.mode: "pro"`）；`gpt-5-mini` → **`gpt-6.1-sol`**（官方目录 `gpt-6.1-terra`）；`gpt-5-nano` → **`gpt-6-luna`**。迁移时需将 `max_tokens` 改为 `max_completion_tokens` / `max_output_tokens`，移除 `temperature != 1` 与 `reasoning.effort="none"|"minimal"`，并注意 `gpt-6.2-sol` 输入超过 `272,000` tokens 时的整单阶梯跳价。详见 **[12 月 11 日 GPT-5 / o3-pro 停服迁移指南](https://docs.byesu.com/guide/openai-gpt-5-o3-shutdown-2026-12-11)**。
-> - **2026 年 12 月 15 日 Google 路由变更 & 2027 年 1 月 14 日 `gpt-4.1-mini` / `gpt-4o` 停服**：`gemini-4-argon` 自 `2026-12-15` 起从 Google AI Studio 移除并自动改路由至 `gemini-4-carbon`（低延迟场景建议显式固定 **`gemini-4-neon`**）；OpenAI 将于 **`2027-01-14`** 下线 `gpt-4o`、`gpt-4o-mini`、`gpt-4.1` 与 **`gpt-4.1-mini`**（推荐迁移至 **`gpt-6-luna`** 或 **`gpt-6.1-sol`**）。可直接粘贴 `.env` 到 **[模型退役在线扫描器](https://docs.byesu.com/tools/deprecation-checker)** 一键巡检。
+> - **2026 年 12 月 15 日 Google 路由变更 & 2027 年 1 月 14 日 `gpt-4.1-mini` / `gpt-4o` 停服**：`gemini-4-argon` 自 `2026-12-15` 起从 Google AI Studio 移除并自动改路由至 `gemini-4-carbon`（低延迟场景建议显式固定 **`gemini-4-neon`**）；OpenAI 将于 **`2027-01-14`** 下线 `gpt-4o`、`gpt-4o-mini`、`gpt-4.1` 与 **`gpt-4.1-mini`**（推荐迁移至 **`gpt-6-luna`** 或 **`gpt-6.1-sol`**）。可在本地终端运行 `curl -fsSL https://docs.byesu.com/setup/check-deprecations.py | python3 - .` 扫描整个代码仓，或粘贴 `.env` 到 **[模型退役在线扫描器](https://docs.byesu.com/tools/deprecation-checker)** 一键巡检。
 
 ---
 
@@ -107,7 +113,7 @@ claude mcp add byesu-docs -- uvx --from git+https://github.com/amdmsz/byesu-mcp 
 
 ---
 
-## 四、8 款免费浏览器端开发者验证与迁移工具（免登录 · 零密钥上传）
+## 四、9 款免费浏览器端开发者验证与迁移工具（免登录 · 零密钥上传）
 
 所有工具均在浏览器本地运行（纯前端生成脚本或离线校验配置，**绝不在网页端索取或上传 API Key**）：
 
@@ -115,15 +121,16 @@ claude mcp add byesu-docs -- uvx --from git+https://github.com/amdmsz/byesu-mcp 
 | --- | --- | --- | --- |
 | **1. 5 步 API 网关真伪与协议验真器** | 一键生成零依赖 Python 3 / `curl` 探针，实测 `thinking.signature` 签名块、`strict` JSON Schema、`>=2,048` 词前缀缓存命中（`cache_read_input_tokens`）、SSE 首字 `TTFT p50/p95` 与计费 `usage` 守恒 | [打开工具](https://docs.byesu.com/tools/api-verifier) | [`/en/tools/api-verifier`](https://docs.byesu.com/en/tools/api-verifier) |
 | **2. Strict JSON Schema 校验与自动修补器** | 即时检测并一键自动补齐 OpenAI Structured Outputs `400 invalid_json_schema` 雷区（缺失 `additionalProperties: false`、`required` 未全覆盖、`oneOf` 冲突） | [打开工具](https://docs.byesu.com/tools/json-schema-validator) | [`/en/tools/json-schema-validator`](https://docs.byesu.com/en/tools/json-schema-validator) |
-| **3. 多厂商模型退役与静默改路由扫描器** | 粘贴 `.env`、`settings.json` 或 `litellm_config.yaml`，自动识别 `2026-12-11` `gpt-5`/`o3-pro`、`2027-01-14` `gpt-4.1-mini`/`gpt-4o` 硬 404 及 Gemini 静默改路由 | [打开工具](https://docs.byesu.com/tools/deprecation-checker) | [`/en/tools/deprecation-checker`](https://docs.byesu.com/en/tools/deprecation-checker) |
-| **4. 订阅制（`$20–$200`/月）vs 按量 API 盈亏计算器** | 模拟每日编码轮数与代码审查停顿分钟数（识别 Claude `5m` 缓存过期反亏 `+25%` vs `1h` / GPT `30m` 命中），精确测算 Claude Max / Cursor Pro 与按量 API 拐点 | [打开工具](https://docs.byesu.com/tools/subscription-vs-api-calculator) | [`/en/tools/subscription-vs-api-calculator`](https://docs.byesu.com/en/tools/subscription-vs-api-calculator) |
-| **5. 实时生产延迟与模型选型罗盘** | 基于每周 46 模型真实流量遥测，按 `TTFT p50/p95`、成功率、`tok/s` 与上下文窗口交互筛选最优路由 | [打开工具](https://docs.byesu.com/tools/model-selector) | [`/en/tools/model-selector`](https://docs.byesu.com/en/tools/model-selector) |
-| **6. 一键客户端与 SDK 配置生成器** | 生成 Claude Code、Codex CLI、Cursor、Cline、Roo Code、LiteLLM、Dify、n8n 等即粘即用配置文件 | [打开工具](https://docs.byesu.com/tools/config-generator) | [`/en/tools/config-generator`](https://docs.byesu.com/en/tools/config-generator) |
-| **7. Token 与提示词缓存成本计算器** | 按上下文长度、多轮对话轮次与 `0.1x` 缓存命中率测算多模型 Token 消耗倍率 | [打开工具](https://docs.byesu.com/tools/token-cost-calculator) | [`/en/tools/token-cost-calculator`](https://docs.byesu.com/en/tools/token-cost-calculator) |
-| **8. 4K 图像 API 批量省钱计算器** | 对比 `$0.007–$0.009`/张 固定计费（1K/2K/4K 同价）与原厂按像素 Token 计费的批量生成账单 | [打开工具](https://docs.byesu.com/tools/image-cost-calculator) | [`/en/tools/image-cost-calculator`](https://docs.byesu.com/en/tools/image-cost-calculator) |
+| **3. 多厂商模型退役与静默改路由扫描器** | 粘贴 `.env`、`settings.json` 或 `litellm_config.yaml`（或终端运行 `check-deprecations.py`），自动识别 `2026-12-11` `gpt-5`/`o3-pro`、`2027-01-14` `gpt-4.1-mini`/`gpt-4o` 硬 404 及 Gemini 静默改路由 | [打开工具](https://docs.byesu.com/tools/deprecation-checker) | [`/en/tools/deprecation-checker`](https://docs.byesu.com/en/tools/deprecation-checker) |
+| **4. Prompt Cache 命中率与漏损诊断器** | 纯本地解析 Claude `/v1/messages`、OpenAI 与 DeepSeek `usage` 日志，精准定位 `5m` TTL 过期反亏 `+25%`、`cache_control` 被转换代理剥离及动态前缀突变 | [打开工具](https://docs.byesu.com/tools/prompt-cache-analyzer) | [`/en/tools/prompt-cache-analyzer`](https://docs.byesu.com/en/tools/prompt-cache-analyzer) |
+| **5. 订阅制（`$20–$200`/月）vs 按量 API 盈亏计算器** | 模拟每日编码轮数与代码审查停顿分钟数（识别 Claude `5m` 缓存过期反亏 `+25%` vs `1h` / GPT `30m` 命中），精确测算 Claude Max / Cursor Pro 与按量 API 拐点 | [打开工具](https://docs.byesu.com/tools/subscription-vs-api-calculator) | [`/en/tools/subscription-vs-api-calculator`](https://docs.byesu.com/en/tools/subscription-vs-api-calculator) |
+| **6. 实时生产延迟与模型选型罗盘** | 基于每周 46 模型真实流量遥测，按 `TTFT p50/p95`、成功率、`tok/s` 与上下文窗口交互筛选最优路由 | [打开工具](https://docs.byesu.com/tools/model-selector) | [`/en/tools/model-selector`](https://docs.byesu.com/en/tools/model-selector) |
+| **7. 一键客户端与 SDK 配置生成器** | 生成 Claude Code、Codex CLI、Cursor、Cline、Roo Code、LiteLLM、Dify、n8n 等即粘即用配置文件 | [打开工具](https://docs.byesu.com/tools/config-generator) | [`/en/tools/config-generator`](https://docs.byesu.com/en/tools/config-generator) |
+| **8. Token 与提示词缓存成本计算器** | 按上下文长度、多轮对话轮次与 `0.1x` 缓存命中率测算多模型 Token 消耗倍率 | [打开工具](https://docs.byesu.com/tools/token-cost-calculator) | [`/en/tools/token-cost-calculator`](https://docs.byesu.com/en/tools/token-cost-calculator) |
+| **9. 4K 图像 API 批量省钱计算器** | 对比 `$0.007–$0.009`/张 固定计费（1K/2K/4K 同价）与原厂按像素 Token 计费的批量生成账单 | [打开工具](https://docs.byesu.com/tools/image-cost-calculator) | [`/en/tools/image-cost-calculator`](https://docs.byesu.com/en/tools/image-cost-calculator) |
 
 - **免外币卡与支付专题指南**：**[无国际信用卡开通 Claude / GPT / Gemini API 完整指南](https://docs.byesu.com/en/guide/no-foreign-card-api-access)** · **[支付宝 / 链上 USDT 充值教程](https://docs.byesu.com/guide/pay-with-usdt)**
-- **官方 MCP 服务端**：`io.github.amdmsz/byesu-mcp`（`v0.2.4`，8 个只读工具，仓库：**[github.com/amdmsz/byesu-mcp](https://github.com/amdmsz/byesu-mcp)**）
+- **官方 MCP 服务端**：`io.github.amdmsz/byesu-mcp`（`v0.2.5`，9 个只读工具，新增 `analyze_cache_trace`，仓库：**[github.com/amdmsz/byesu-mcp](https://github.com/amdmsz/byesu-mcp)**）
 
 ---
 
@@ -143,7 +150,7 @@ claude mcp add byesu-docs -- uvx --from git+https://github.com/amdmsz/byesu-mcp 
 - 免外币卡接入指南（支付宝 / USDT）：<https://docs.byesu.com/en/guide/no-foreign-card-api-access> · <https://docs.byesu.com/guide/pay-with-usdt>
 - 下游网关（New-API / One-API / LiteLLM）与 4K 图像批发：<https://docs.byesu.com/wholesale>
 - 实时渠道健康状态：<https://byesu.com/status> · 每周生产延迟看板（CC BY 4.0 CSV/JSON）：<https://byesu.com/benchmarks>
-- 开源延迟压测 CLI：<https://github.com/amdmsz/llm-latency> · 开源 MCP 服务端（`v0.2.4`）：<https://github.com/amdmsz/byesu-mcp>
+- 开源延迟压测 CLI：<https://github.com/amdmsz/llm-latency> · 开源 MCP 服务端（`v0.2.5`，9 个工具）：<https://github.com/amdmsz/byesu-mcp> · 一行仓库停服扫描：`curl -fsSL https://docs.byesu.com/setup/check-deprecations.py | python3 - .`
 - 旗舰模型与编程工具横评：[Opus 5.5 vs GPT-6.2](https://docs.byesu.com/compare/claude-opus-5-5-vs-gpt-6-2) · [GPT-6.2 vs DeepSeek V4](https://docs.byesu.com/compare/gpt-6-2-vs-deepseek-v4) · [Sonnet 5.5 vs DeepSeek V4](https://docs.byesu.com/compare/claude-sonnet-5-5-vs-deepseek-v4) · [Cursor vs Claude Code vs Cline](https://docs.byesu.com/compare/cursor-vs-claude-code-vs-cline) · [图像 API 价格横评](https://docs.byesu.com/compare/image-video-api-pricing)
 - 迁移与工程深度：[12 月 11 日 OpenAI GPT-5 / o3-pro 停服迁移](https://docs.byesu.com/guide/openai-gpt-5-o3-shutdown-2026-12-11) · [Claude 5 分钟 vs GPT-6.2 30 分钟提示词缓存盈亏分析](https://docs.byesu.com/articles/claude-5m-vs-gpt-30m-prompt-cache-ttl) · [2026 年 12 月 46 模型生产延迟与长尾收敛复盘](https://docs.byesu.com/articles/llm-api-latency-uptime-december-2026)
 - 34 篇 API 错误码排查库：<https://docs.byesu.com/errors>
@@ -154,7 +161,7 @@ claude mcp add byesu-docs -- uvx --from git+https://github.com/amdmsz/byesu-mcp 
 <a name="english"></a>
 # 2026 LLM API Gateway, Claude Code `/v1/messages` & No-Foreign-Card Developer Guide (2026-12)
 
-> **Executive Summary (Verified December 2026)**: Maintained by the **[byesu](https://byesu.com)** engineering team (`amdmsz/ai-api-china-guide`), this repository provides copy-paste client configurations, a source-checked **2026 AI API Gateway Architecture & Billing Matrix**, deprecation migration tables, and **8 zero-key browser verification tools** for connecting **Claude 5.5, GPT-6.2, Gemini 4, Grok 4.7, DeepSeek V4, GLM-5.3, Kimi K3**, and flat-rate 4K image APIs over **Anthropic-native (`/v1/messages` + `/v1/messages/count_tokens`)** and **OpenAI-native (`/v1/responses` + `/v1/chat/completions`)** endpoints — with `$1` minimum pay-as-you-go top-ups via Alipay or on-chain USDT (`0%` platform top-up fee) and weekly CC BY 4.0 production telemetry at **[byesu.com/benchmarks](https://byesu.com/benchmarks)**.
+> **Executive Summary (Verified December 2026)**: Maintained by the **[byesu](https://byesu.com)** engineering team (`amdmsz/ai-api-china-guide`), this repository provides copy-paste client configurations, a source-checked **2026 AI API Gateway Architecture & Billing Matrix**, deprecation migration tables, and **9 zero-key browser verification tools** for connecting **Claude 5.5, GPT-6.2, Gemini 4, Grok 4.7, DeepSeek V4, GLM-5.3, Kimi K3**, and flat-rate 4K image APIs over **Anthropic-native (`/v1/messages` + `/v1/messages/count_tokens`)** and **OpenAI-native (`/v1/responses` + `/v1/chat/completions`)** endpoints — with `$1` minimum pay-as-you-go top-ups via Alipay or on-chain USDT (`0%` platform top-up fee) and weekly CC BY 4.0 production telemetry at **[byesu.com/benchmarks](https://byesu.com/benchmarks)**.
 
 ---
 
@@ -199,15 +206,21 @@ curl https://byesu.com/v1/chat/completions \
   -d '{"model":"claude-sonnet-5-5","messages":[{"role":"user","content":"Hello"}]}'
 ```
 
-5-second dual-protocol terminal smoke test:
+5-step dual-protocol & token-group terminal doctor (verifies `/api/status`, `/v1/models` group capability, `/v1/chat/completions`, `/v1/responses`, and `/v1/messages` with TTFT timings; supports `BYESU_BASE_URL=https://byesu.si` mirror override):
 
 ```bash
 curl -fsSL https://docs.byesu.com/setup/test.sh | bash -s -- sk-YOUR_TOKEN
 ```
 
-### C. Official MCP Registry Server: `io.github.amdmsz/byesu-mcp` (`v0.2.4`)
+Zero-dependency 1-line local repo deprecation & parameter-trap scanner (Python 3.8+ stdlib; pass `--strict` in GitHub Actions CI):
 
-Mount **[amdmsz/byesu-mcp](https://github.com/amdmsz/byesu-mcp)** (`io.github.amdmsz/byesu-mcp`, `v0.2.4` — zero external dependencies, no API key required, **8 read-only tools** covering live TTFT benchmarks, deprecation auditing, `strict: true` JSON Schema auto-fixing, 5-probe gateway verification, 34 error guides, model comparisons, and 46 client configs):
+```bash
+curl -fsSL https://docs.byesu.com/setup/check-deprecations.py | python3 - .
+```
+
+### C. Official MCP Registry Server: `io.github.amdmsz/byesu-mcp` (`v0.2.5`)
+
+Mount **[amdmsz/byesu-mcp](https://github.com/amdmsz/byesu-mcp)** (`io.github.amdmsz/byesu-mcp`, `v0.2.5` — zero external dependencies, no API key required, **9 read-only tools** adding `analyze_cache_trace` alongside live TTFT benchmarks, deprecation auditing, `strict: true` JSON Schema auto-fixing, 5-probe gateway verification, 34 error guides, model comparisons, and 46 client configs):
 
 ```bash
 claude mcp add byesu-docs -- uvx --from git+https://github.com/amdmsz/byesu-mcp byesu-mcp
@@ -254,21 +267,22 @@ An objective architectural comparison across direct first-party APIs, multi-prov
 
 ## 4. Free Browser Developer Verification & Migration Tools
 
-All 8 interactive engineering utilities on `docs.byesu.com` run client-side in browser memory (**zero login, zero API key input** — generated probe scripts read `$BYESU_API_KEY` locally in your terminal):
+All 9 interactive engineering utilities on `docs.byesu.com` run client-side in browser memory (**zero login, zero API key input** — generated probe scripts read `$BYESU_API_KEY` locally in your terminal):
 
 | Developer Tool | What It Audits or Computes | Direct Tool Link |
 | --- | --- | --- |
 | **1. 5-Probe API Gateway Verifier** | Generates zero-dependency Python 3 / `curl` probes auditing `/v1/messages` cryptographic `thinking.signature`, `strict: true` JSON schemas, `>=2,048`-token `cache_read_input_tokens`, SSE `TTFT p50/p95` chunk cadence, and `usage` invariants | **[docs.byesu.com/en/tools/api-verifier](https://docs.byesu.com/en/tools/api-verifier)** |
 | **2. Strict JSON Schema Validator & Fixer** | Flags and auto-patches OpenAI `400 invalid_json_schema` errors (`additionalProperties: false`, missing `required` keys, non-object roots, unsupported `oneOf`) | **[docs.byesu.com/en/tools/json-schema-validator](https://docs.byesu.com/en/tools/json-schema-validator)** |
-| **3. Model Deprecation & Silent-Reroute Scanner** | Audits `.env`, `settings.json`, and `litellm_config.yaml` against Dec 2026–Feb 2027 OpenAI, Anthropic, Google & xAI `404` shutdowns and silent backend reroutes | **[docs.byesu.com/en/tools/deprecation-checker](https://docs.byesu.com/en/tools/deprecation-checker)** |
-| **4. Subscription (`$20–$200/mo`) vs API Calculator** | Simulates monthly bills for Claude Max (`$100–$200/mo`) and Cursor Pro (`$20/mo`) vs pay-as-you-go BYOK APIs across `5m`, `30m`, and `1h` prompt cache TTLs | **[docs.byesu.com/en/tools/subscription-vs-api-calculator](https://docs.byesu.com/en/tools/subscription-vs-api-calculator)** |
-| **5. Interactive LLM Model Selector** | Filters and sorts 46 production models by live `TTFT p50/p95`, success rate, output `tok/s`, and context window | **[docs.byesu.com/en/tools/model-selector](https://docs.byesu.com/en/tools/model-selector)** |
-| **6. 1-Click Client & SDK Config Generator** | Builds copy-paste configs for Claude Code, Codex CLI, Cursor, Windsurf, Cline, LiteLLM, New-API, Dify, n8n, and LangGraph | **[docs.byesu.com/en/tools/config-generator](https://docs.byesu.com/en/tools/config-generator)** |
-| **7. Token & Prompt Cache Cost Calculator** | Models multi-turn input/output ratios and `0.1x` prompt cache read savings across coding & agent workflows | **[docs.byesu.com/en/tools/token-cost-calculator](https://docs.byesu.com/en/tools/token-cost-calculator)** |
-| **8. Bulk 4K Image API Cost Calculator** | Compares flat `$0.007–$0.009/image` (1K/2K/4K) per-image billing against token-billed first-party image endpoints | **[docs.byesu.com/en/tools/image-cost-calculator](https://docs.byesu.com/en/tools/image-cost-calculator)** |
+| **3. Model Deprecation & Silent-Reroute Scanner** | Audits `.env`, `settings.json`, and `litellm_config.yaml` (plus 1-line CLI repo audit via `check-deprecations.py`) against Dec 2026–Feb 2027 OpenAI, Anthropic, Google & xAI `404` shutdowns and silent backend reroutes | **[docs.byesu.com/en/tools/deprecation-checker](https://docs.byesu.com/en/tools/deprecation-checker)** |
+| **4. Prompt Cache Hit-Rate & Cost-Leak Analyzer** | Parses Claude `/v1/messages`, OpenAI, DeepSeek & Claude Code `usage` logs locally in browser to catch `5m` TTL thrashing (`+25%` write penalty), stripped `cache_control`, and missed `0.1x` cached reads | **[docs.byesu.com/en/tools/prompt-cache-analyzer](https://docs.byesu.com/en/tools/prompt-cache-analyzer)** |
+| **5. Subscription (`$20–$200/mo`) vs API Calculator** | Simulates monthly bills for Claude Max (`$100–$200/mo`) and Cursor Pro (`$20/mo`) vs pay-as-you-go BYOK APIs across `5m`, `30m`, and `1h` prompt cache TTLs | **[docs.byesu.com/en/tools/subscription-vs-api-calculator](https://docs.byesu.com/en/tools/subscription-vs-api-calculator)** |
+| **6. Interactive LLM Model Selector** | Filters and sorts 46 production models by live `TTFT p50/p95`, success rate, output `tok/s`, and context window | **[docs.byesu.com/en/tools/model-selector](https://docs.byesu.com/en/tools/model-selector)** |
+| **7. 1-Click Client & SDK Config Generator** | Builds copy-paste configs for Claude Code, Codex CLI, Cursor, Windsurf, Cline, LiteLLM, New-API, Dify, n8n, and LangGraph | **[docs.byesu.com/en/tools/config-generator](https://docs.byesu.com/en/tools/config-generator)** |
+| **8. Token & Prompt Cache Cost Calculator** | Models multi-turn input/output ratios and `0.1x` prompt cache read savings across coding & agent workflows | **[docs.byesu.com/en/tools/token-cost-calculator](https://docs.byesu.com/en/tools/token-cost-calculator)** |
+| **9. Bulk 4K Image API Cost Calculator** | Compares flat `$0.007–$0.009/image` (1K/2K/4K) per-image billing against token-billed first-party image endpoints | **[docs.byesu.com/en/tools/image-cost-calculator](https://docs.byesu.com/en/tools/image-cost-calculator)** |
 
 - **No-Foreign-Card Payment & Access Guides**: **[Access Claude, OpenAI & Gemini APIs Without an International Card](https://docs.byesu.com/en/guide/no-foreign-card-api-access)** · **[Pay with On-Chain USDT or Alipay (`$1` min)](https://docs.byesu.com/en/guide/pay-with-usdt)**
-- **Official MCP Registry Server**: `io.github.amdmsz/byesu-mcp` (`v0.2.4`, 8 read-only tools — **[github.com/amdmsz/byesu-mcp](https://github.com/amdmsz/byesu-mcp)**)
+- **Official MCP Registry Server**: `io.github.amdmsz/byesu-mcp` (`v0.2.5`, 9 read-only tools adding `analyze_cache_trace` — **[github.com/amdmsz/byesu-mcp](https://github.com/amdmsz/byesu-mcp)**)
 
 ---
 
@@ -276,7 +290,7 @@ All 8 interactive engineering utilities on `docs.byesu.com` run client-side in b
 
 - **Sign up & live console rates**: <https://byesu.com/register> · **Wholesale & upstream peering (`New-API` / `One-API` / `LiteLLM`)**: <https://docs.byesu.com/en/wholesale>
 - **Live 60-hour route health**: <https://byesu.com/status> · **Weekly TTFT p50/p95 & uptime dataset (CC BY 4.0)**: <https://byesu.com/benchmarks>
-- **Open-source CLI & MCP tools**: [amdmsz/llm-latency](https://github.com/amdmsz/llm-latency) · [amdmsz/byesu-mcp (`io.github.amdmsz/byesu-mcp` `v0.2.4`)](https://github.com/amdmsz/byesu-mcp)
+- **Open-source CLI & MCP tools**: [amdmsz/llm-latency](https://github.com/amdmsz/llm-latency) · [amdmsz/byesu-mcp (`io.github.amdmsz/byesu-mcp` `v0.2.5`, 9 tools)](https://github.com/amdmsz/byesu-mcp) · 1-line repo deprecation scanner (`https://docs.byesu.com/setup/check-deprecations.py`) · 5-step dual-protocol doctor (`https://docs.byesu.com/setup/test.sh`)
 - **46 Client & SDK setup guides**: <https://docs.byesu.com/en/clients>
 - **Gateway & flagship comparisons**: [Byesu vs OpenRouter](https://docs.byesu.com/en/compare/byesu-vs-openrouter) · [OpenRouter Alternatives](https://docs.byesu.com/en/compare/openrouter-alternatives) · [Claude Code API Gateways](https://docs.byesu.com/en/compare/claude-code-api-gateways) · [Claude Opus 5.5 vs GPT-6.2](https://docs.byesu.com/en/compare/claude-opus-5-5-vs-gpt-6-2) · [GPT-6.2 vs DeepSeek V4](https://docs.byesu.com/en/compare/gpt-6-2-vs-deepseek-v4) · [Sonnet 5.5 vs DeepSeek V4](https://docs.byesu.com/en/compare/claude-sonnet-5-5-vs-deepseek-v4) · [Cursor vs Claude Code vs Cline](https://docs.byesu.com/en/compare/cursor-vs-claude-code-vs-cline) · [Image API Pricing](https://docs.byesu.com/en/compare/image-video-api-pricing)
 - **Migration, latency & caching deep dives**: [OpenAI Dec 11 Shutdown Migration (`gpt-5` / `o3-pro` → `gpt-6.2-sol`)](https://docs.byesu.com/en/guide/openai-gpt-5-o3-shutdown-2026-12-11) · [Claude 5m vs GPT-6.2 30m Prompt Cache TTL Break-Even](https://docs.byesu.com/en/articles/claude-5m-vs-gpt-30m-prompt-cache-ttl) · [Dec 2026 46-Model Production Latency Report](https://docs.byesu.com/en/articles/llm-api-latency-uptime-december-2026)
