@@ -110,15 +110,45 @@ LLM_API_KEY=sk-YOUR_TOKEN uvx --from git+https://github.com/amdmsz/llm-latency l
 | **OpenAI** | `gpt-6.2-sol`、`gpt-6.2-astra`、`gpt-6.1-sol`、`gpt-6-astra`、`gpt-6-luna` | 原生支持 `/v1/responses`（含 `reasoning.mode: "pro"`）与 `/v1/chat/completions`；自动前缀缓存读取低至 `0.1x` |
 | **Google** | `gemini-4-carbon`、`gemini-4-neon`、`gemini-4-argon`、`gemini-3.8-flash` | 默认 `auto` 分组直调；支持超长上下文与多模态推理，按量透明倍率计费 |
 | **xAI / DeepSeek / 智谱 / 月之暗面** | `grok-4.7`、`deepseek-v4-pro`、`deepseek-v4.1-flash`、`glm-5.3`、`kimi-k3` | `grok-4.7` / `deepseek-v4-*` 在 `auto` 分组直调；`glm-5.3` 与 `kimi-k3` 分别在 `Glm` / `Kimi` 分组创建令牌 |
-| **4K 图像生成（`media` 分组）** | `gpt-image-2`（`$0.009`/张）、`gpt-image-2.5`（`$0.009`/张）、`gemini-3.0-pro-image-ultra`（`$0.009`/张）、`gemini-nano-banana-2.1-ultra`（`$0.008`/张）、`gemini-3.1-flash-image-ultra`（`$0.007`/张） | **1K / 2K / 4K 分辨率同价**；需在 `media / media-gen` 分组创建令牌，失败请求自动免计费 |
+| **4K 图像生成（`media` 分组）** | `gpt-image-2.5`（`$0.009`/张）、`gemini-3.1-flash-image-ultra`（`$0.007`/张）、`gemini-nano-banana-2.1-ultra`（`$0.008`/张）、`gemini-nano-banana-3-ultra`（`$0.01`/张）、`gemini-3.0-pro-image-ultra`（`$0.009`/张） | **1K / 2K / 4K 分辨率同价**（2026-12-11 核对）；需在 `media / media-gen` 分组创建令牌，失败请求一般不计费（异常可联系客服核查） |
 
 - 完整在售清单与规格核对：**[docs.byesu.com/models](https://docs.byesu.com/models)** · **[上游渠道与 4K 图像按张批发说明](https://docs.byesu.com/wholesale)**
 
-### 2. 紧急停服迁移提醒（2026-12-11 OpenAI 退役窗口 & 2027-01 预告）
+### 2. 紧急停服迁移与一行本地排雷（2026-12-11 OpenAI 硬停服 & 2026-12-15 Google 自动改路由）
 
-> **生产排雷提示**：
-> - **2026 年 12 月 11 日 OpenAI 硬停服（`HTTP 404 model_not_found`）**：OpenAI 正式下线 `gpt-5`、`gpt-5-mini`、`gpt-5-nano`、`gpt-5-pro`、`o3` 及 `o3-pro` 全系快照（旧基座微调任务创建于 `2026-12-15` 截止）。官方替代映射：`gpt-5` / `o3` → **`gpt-6.2-sol`**；`gpt-5-pro` / `o3-pro` → **`gpt-6.2-sol`**（`/v1/responses` 下设置 `reasoning.mode: "pro"`）；`gpt-5-mini` → **`gpt-6.1-sol`**（官方目录 `gpt-6.1-terra`）；`gpt-5-nano` → **`gpt-6-luna`**。迁移时需将 `max_tokens` 改为 `max_completion_tokens` / `max_output_tokens`，移除 `temperature != 1` 与 `reasoning.effort="none"|"minimal"`，并注意 `gpt-6.2-sol` 输入超过 `272,000` tokens 时的整单阶梯跳价。详见 **[12 月 11 日 GPT-5 / o3-pro 停服迁移指南](https://docs.byesu.com/guide/openai-gpt-5-o3-shutdown-2026-12-11)**。
-> - **2026 年 12 月 15 日 Google 路由变更 & 2027 年 1 月 14 日 `gpt-4.1-mini` / `gpt-4o` 停服**：`gemini-4-argon` 自 `2026-12-15` 起从 Google AI Studio 移除并自动改路由至 `gemini-4-carbon`（低延迟场景建议显式固定 **`gemini-4-neon`**）；OpenAI 将于 **`2027-01-14`** 下线 `gpt-4o`、`gpt-4o-mini`、`gpt-4.1` 与 **`gpt-4.1-mini`**（推荐迁移至 **`gpt-6-luna`** 或 **`gpt-6.1-sol`**）。可在本地终端运行 `curl -fsSL https://docs.byesu.com/setup/check-deprecations.py | python3 - .` 扫描整个代码仓，或粘贴 `.env` 到 **[模型退役在线扫描器](https://docs.byesu.com/tools/deprecation-checker)** 一键巡检。
+> **生产排雷提示（2026-12-11 核验）**：
+> - **2026 年 12 月 11 日（今日已生效）OpenAI 硬停服（`HTTP 404 model_not_found`）**：OpenAI 已正式下线 `gpt-5`、`gpt-5-mini`、`gpt-5-nano`、`gpt-5-pro`、`o3` 及 `o3-pro` 全系快照（旧基座微调任务创建于 `2026-12-15` 截止）。官方替代映射：`gpt-5` / `o3` → **`gpt-6.2-sol`**；`gpt-5-pro` / `o3-pro` → **`gpt-6.2-sol`**（`/v1/responses` 下设置 `reasoning.mode: "pro"`）；`gpt-5-mini` → **`gpt-6.1-sol`**（官方目录 `gpt-6.1-terra`）；`gpt-5-nano` → **`gpt-6-luna`**。迁移时需将 `max_tokens` 改为 `max_completion_tokens` / `max_output_tokens`，移除 `temperature != 1` 与 `reasoning.effort="none"|"minimal"`，并注意 `gpt-6.2-sol` 输入超过 `272,000` tokens 时的原厂整单阶梯跳价。详见 **[12 月 11 日 GPT-5 / o3-pro 停服迁移指南](https://docs.byesu.com/guide/openai-gpt-5-o3-shutdown-2026-12-11)** 与 **[2026–2027 停服与静默改路由静态矩阵](https://amdmsz.github.io/llm-deprecations-2026/)**。
+> - **2026 年 12 月 15 日（倒计时 4 天）Google `gemini-4-argon -> gemini-4-carbon` 自动改路由 & `2027-01-14` `gpt-4o` / `gpt-4.1` 停服**：`gemini-4-argon` 自 **`2026-12-15`** 起从 Google AI Studio 移除并静默改路由至深度推理模型 **`gemini-4-carbon`**（返回 `HTTP 200` 不报错，但思考 Token 消耗与首字延迟显著抬升；交互式低延迟场景请提前显式固定 **`gemini-4-neon`**）；OpenAI 将于 **`2027-01-14`** 下线 `gpt-4o`、`gpt-4o-mini`、`gpt-4.1` 与 **`gpt-4.1-mini`**（推荐迁移至 **`gpt-6-luna`** 或 **`gpt-6.1-sol`**）。
+
+在本地终端运行以下两条零依赖 Python 标准库一行命令（密钥自动脱敏为 `sk-***`，不上传任何文件或配置），即可一次性排查代码仓停服模型/参数雷区与本机编程 Agent 环境冲突：
+
+```bash
+# 1) 扫描当前代码仓、.env 与 YAML 中的 2026-12-11 gpt-5/o3 硬 404 及 2026-12-15 gemini-4-argon 静默改路由（CI 可加 --strict）
+curl -fsSL https://docs.byesu.com/setup/check-deprecations.py | python3 - .
+
+# 2) 离线体检本机 Claude Code (~/.claude/settings.json)、Codex (~/.codex/config.toml)、/v1 后缀、双鉴权冲突与 NO_PROXY
+curl -fsSL https://docs.byesu.com/setup/doctor-env.py | python3
+```
+
+也可直接粘贴 `.env` 或配置文件到纯前端 **[模型退役在线扫描器](https://docs.byesu.com/tools/deprecation-checker)** 离线巡检。
+
+### 3. 异步 Batch（`0.5x`）vs 实时同步提示词缓存（`0.1x`）成本与延迟拐点速查表
+
+工程团队在选型“**异步 Batch 队列**（输入与输出统一 **`0.50x`** 倍率，最长 `24h` 异步交付窗口）”还是“**实时同步流式调用 + 提示词缓存**（缓存首次写入 **`1.25x`** · TTL 内命中读取 **`0.10x`** · 非缓存动态输入 **`1.00x`** · 输出保持标准倍率，秒级实时流式响应）”时，取决于**共享静态前缀占比 `p`**、**缓存有效期内连续复用次数 `N`** 以及**输出 Token 占比**。
+
+在单个缓存 TTL 周期内连续发送 `N` 次请求时，实时同步调用的有效输入倍率为：`M_input(N, p) = (1 - p) * 1.00x + p * (1.25x + (N - 1) * 0.10x) / N`：
+
+| 典型业务负载形态 | 共享静态前缀占比 (`p`) | 单次 TTL 内连续请求数 (`N`) | 实时缓存有效输入倍率 | 异步 Batch 输入倍率 | 响应延迟体验 | 客观选型结论与成本边界 |
+| --- | --- | --- | --- | --- | --- | --- |
+| **单次离线抽取 / 超 TTL 间隔低频调用**（请求间隔 `>5m` Claude 默认 TTL 或 `>30m` GPT-6.2 TTL） | `80%` | `N = 1`（0 次命中） | **`1.20x`**（反亏 `+20%` 写缓存溢价） | **`0.50x`** | 实时秒级 vs Batch `<=24h` | **异步 Batch（`0.50x`）显著更省**；若必须实时返回且无后续复用，应关闭显式 `cache_control` 按常规 `1.00x` 调用，避免写缓存反亏 |
+| **双轮短校验任务** | `80%` | `N = 2`（1 写 1 读） | `0.74x` | **`0.50x`** | 实时秒级 vs Batch `<=24h` | 离线批处理选 **Batch（`0.50x`）**；在线交互选实时缓存（较无缓存 `1.00x` 节省 `26%` 输入倍率） |
+| **4 轮短链路调试** | `80%` | `N = 4`（1 写 3 读） | `0.51x` | `0.50x` | 实时秒级 vs Batch `<=24h` | **输入倍率盈亏拐点区**（约 `4–5` 轮打平；若单轮输出篇幅很大，Batch 因输出同享 `0.50x` 综合仍更省） |
+| **5 轮多步工具调用 Agent** | `80%` | `N = 5`（1 写 4 读） | **`0.46x`** | `0.50x` | 实时流式工具闭环 | **实时同步 `0.1x` 缓存输入倍率反超 Batch**，同时保留多步 Agent 必需的实时工具执行反馈 |
+| **10 轮连续功能开发迭代** | `80%` | `N = 10`（1 写 9 读） | **`0.37x`** | `0.50x` | 实时流式交互 | **实时同步 `0.1x` 缓存占优**（输入消耗较 Batch 再降 `26%`，较无缓存直降 `63%`） |
+| **25 轮 Claude Code / Codex 代码仓会话** | `90%` | `N = 25`（1 写 24 读） | **`0.23x`** | `0.50x` | 实时流式交互 | **实时同步 `0.1x` 缓存大幅领先**（有效输入倍率不到 Batch 的一半，且串行编码循环无法等待异步队列） |
+| **短提示词长输出生成 / 批量翻译**（输出 Token 远大于共享前缀） | `20%` | 任意 `N` | 输入 `0.82x–1.05x`；输出按原倍率 | **输入与输出双 `0.50x`** | 实时流式 vs Batch `<=24h` | **异步 Batch（`0.50x`）更省**：提示词缓存仅折减输入前缀读取，输出主导型离线任务优先走异步 Batch |
+
+- **排雷提示**：若系统提示词顶部混入动态时间戳、随机请求 ID 或无序 JSON 键，会导致每次请求前缀失配、反复触发 `1.25x` 写缓存溢价却拿不到 `0.1x` 读取折扣。可将响应日志粘贴至 **[Prompt Cache 命中率与漏损诊断器](https://docs.byesu.com/tools/prompt-cache-analyzer)** 离线核查，完整数学推导与双协议并存规范见 **[amdmsz.github.io/claude-code-dual-protocol/](https://amdmsz.github.io/claude-code-dual-protocol/)**。
 
 ---
 
@@ -181,6 +211,7 @@ LLM_API_KEY=sk-YOUR_TOKEN uvx --from git+https://github.com/amdmsz/llm-latency l
 - 旗舰模型与编程工具横评：[Opus 5.5 vs GPT-6.2](https://docs.byesu.com/compare/claude-opus-5-5-vs-gpt-6-2) · [GPT-6.2 vs DeepSeek V4](https://docs.byesu.com/compare/gpt-6-2-vs-deepseek-v4) · [Sonnet 5.5 vs DeepSeek V4](https://docs.byesu.com/compare/claude-sonnet-5-5-vs-deepseek-v4) · [Cursor vs Claude Code vs Cline](https://docs.byesu.com/compare/cursor-vs-claude-code-vs-cline) · [图像 API 价格横评](https://docs.byesu.com/compare/image-video-api-pricing)
 - 迁移与工程深度：[12 月 11 日 OpenAI GPT-5 / o3-pro 停服迁移](https://docs.byesu.com/guide/openai-gpt-5-o3-shutdown-2026-12-11) · [Claude 5 分钟 vs GPT-6.2 30 分钟提示词缓存盈亏分析](https://docs.byesu.com/articles/claude-5m-vs-gpt-30m-prompt-cache-ttl) · [2026 年 12 月 46 模型生产延迟与长尾收敛复盘](https://docs.byesu.com/articles/llm-api-latency-uptime-december-2026)
 - 34 篇 API 错误码排查库：<https://docs.byesu.com/errors>
+- 开源工程规范静态站（`amdmsz.github.io`）：[套件总览与 46 模型遥测快照](https://amdmsz.github.io/) · [2026–2027 停服与静默改路由矩阵 + JSON 源](https://amdmsz.github.io/llm-deprecations-2026/) · [5 步网关协议真伪验真规范](https://amdmsz.github.io/llm-gateway-verification/) · [Claude Code 双协议并存与 Batch `0.5x` vs 缓存 `0.1x` 拐点矩阵](https://amdmsz.github.io/claude-code-dual-protocol/)
 - 机器可读接口契约：<https://byesu.com/openapi.json> · <https://byesu.com/llms.txt>
 
 ---
@@ -294,12 +325,38 @@ Text and coding models bill strictly pay-as-you-go per token at a **fraction of 
 | **OpenAI** | `gpt-6.2-sol`, `gpt-6.2-astra`, `gpt-6.1-sol`, `gpt-6-astra`, `gpt-6-luna` | Native `/v1/responses` (including `reasoning.mode: "pro"`) & `/v1/chat/completions`; automatic prefix cache reads down to `0.1x` |
 | **Google** | `gemini-4-carbon`, `gemini-4-neon`, `gemini-4-argon`, `gemini-3.8-flash` | Served directly on the default `auto` group; 1M+ multimodal context, pay-as-you-go relative multipliers |
 | **xAI / DeepSeek / Zhipu / Moonshot** | `grok-4.7`, `deepseek-v4-pro`, `deepseek-v4.1-flash`, `glm-5.3`, `kimi-k3` | `grok-4.7` & `deepseek-v4-*` run on `auto`; create tokens in `Glm` or `Kimi` groups for `glm-5.3` / `kimi-k3` |
-| **4K Image Generation (`media` group)** | `gpt-image-2` (`$0.009`/img), `gpt-image-2.5` (`$0.009`/img), `gemini-3.0-pro-image-ultra` (`$0.009`/img), `gemini-nano-banana-2.1-ultra` (`$0.008`/img), `gemini-3.1-flash-image-ultra` (`$0.007`/img) | **Flat `$0.007–$0.009/image` across 1K, 2K, and 4K** (`media / media-gen` token group required); failed generations are not billed |
+| **4K Image Generation (`media` group)** | `gpt-image-2.5` (`$0.009`/img), `gemini-3.1-flash-image-ultra` (`$0.007`/img), `gemini-nano-banana-2.1-ultra` (`$0.008`/img), `gemini-nano-banana-3-ultra` (`$0.01`/img), `gemini-3.0-pro-image-ultra` (`$0.009`/img) | **Flat `$0.007–$0.01/image` across 1K, 2K, and 4K** (verified 2026-12-11; `media / media-gen` token group required); failed generations are generally not billed (contact support for anomalies) |
 
 ### Urgent Shutdown & Reroute Schedule (Dec 2026 – Jan 2027)
 
-- **December 11, 2026 — OpenAI `gpt-5` & `o3-pro` Hard `404` Shutdown**: OpenAI retires `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-5-pro`, `o3`, and `o3-pro` (legacy base fine-tuning job creation closes **December 15, 2026**). Official replacements: `gpt-5` / `o3` → **`gpt-6.2-sol`**; `gpt-5-pro` / `o3-pro` → **`gpt-6.2-sol`** (`reasoning.mode: "pro"` on `/v1/responses`); `gpt-5-mini` → **`gpt-6.1-sol`** (`gpt-6.1-terra` on OpenAI's catalog); `gpt-5-nano` → **`gpt-6-luna`**. Replace `max_tokens` with `max_completion_tokens` or `max_output_tokens`, drop custom `temperature` and `reasoning.effort="none"|"minimal"`, and compact prompts below `260K` tokens to avoid OpenAI's `272K` full-request pricing step. Full runbook: **[OpenAI Dec 11 Shutdown Migration Guide](https://docs.byesu.com/en/guide/openai-gpt-5-o3-shutdown-2026-12-11)**.
-- **December 15, 2026 (`gemini-4-argon`) & January 14, 2027 (`gpt-4.1-mini` / `gpt-4o`)**: Google removes `gemini-4-argon` from AI Studio on **2026-12-15** and auto-routes requests to **`gemini-4-carbon`** (pin **`gemini-4-neon`** explicitly for lower latency); OpenAI retires `gpt-4o`, `gpt-4o-mini`, `gpt-4.1`, and **`gpt-4.1-mini`** on **2027-01-14** → migrate to **`gpt-6-luna`** or **`gpt-6.1-sol`**.
+- **December 11, 2026 (Active Today) — OpenAI `gpt-5` & `o3-pro` Hard `404` Shutdown**: OpenAI has retired `gpt-5`, `gpt-5-mini`, `gpt-5-nano`, `gpt-5-pro`, `o3`, and `o3-pro` (legacy base fine-tuning job creation closes **December 15, 2026**). Official replacements: `gpt-5` / `o3` → **`gpt-6.2-sol`**; `gpt-5-pro` / `o3-pro` → **`gpt-6.2-sol`** (`reasoning.mode: "pro"` on `/v1/responses`); `gpt-5-mini` → **`gpt-6.1-sol`** (`gpt-6.1-terra` on OpenAI's catalog); `gpt-5-nano` → **`gpt-6-luna`**. Replace `max_tokens` with `max_completion_tokens` or `max_output_tokens`, drop custom `temperature` and `reasoning.effort="none"|"minimal"`, and compact prompts below `260K` tokens to avoid OpenAI's `272K` full-request tier step. Full runbook: **[OpenAI Dec 11 Shutdown Migration Guide](https://docs.byesu.com/en/guide/openai-gpt-5-o3-shutdown-2026-12-11)** · **[Static Deprecation Matrix (`amdmsz.github.io`)](https://amdmsz.github.io/llm-deprecations-2026/)**.
+- **December 15, 2026 (T-4 Days, `gemini-4-argon` -> `gemini-4-carbon`) & January 14, 2027 (`gpt-4.1-mini` / `gpt-4o`)**: Google removes `gemini-4-argon` from AI Studio on **2026-12-15** and silently auto-routes requests to **`gemini-4-carbon`** (higher thinking token spend and `TTFT p50 ~14.21s` — pin **`gemini-4-neon`** explicitly for `~6.55s` interactive TTFT); OpenAI retires `gpt-4o`, `gpt-4o-mini`, `gpt-4.1`, and **`gpt-4.1-mini`** on **2027-01-14** → migrate to **`gpt-6-luna`** or **`gpt-6.1-sol`**.
+
+Run both zero-dependency Python 3 stdlib one-liners locally to audit your repo and coding-agent workstation before deploying:
+
+```bash
+# 1) Scan repository files, .env, and YAML configs for Dec 11 404s & Dec 15 gemini-4-argon silent reroutes
+curl -fsSL https://docs.byesu.com/setup/check-deprecations.py | python3 - .
+
+# 2) Audit ~/.claude/settings.json, ~/.codex/config.toml, /v1 URL suffixes, dual auth & NO_PROXY (masks sk-***)
+curl -fsSL https://docs.byesu.com/setup/doctor-env.py | python3
+```
+
+### Async Batch (`0.5x`) vs Real-Time Prompt Caching (`0.1x`) Break-Even Matrix
+
+Comparing an **Asynchronous Batch queue** (flat **`0.50x`** multiplier on input and output tokens, up to `24h` completion window) against **Real-Time Synchronous streaming with Prompt Caching** (**`1.25x`** 5m cache write on Turn 1, **`0.10x`** cache read on Turns `2..N` within TTL, **`1.00x`** uncached dynamic input, standard output rate) using relative multipliers (`M_input(N, p) = (1 - p) * 1.00x + p * (1.25x + (N - 1) * 0.10x) / N`):
+
+| Workload Pattern | Shared Prefix (`p`) | Turns Within Cache TTL (`N`) | Real-Time Cached Input Multiplier | Async Batch Input Multiplier | Architectural & Cost Winner |
+| --- | --- | --- | --- | --- | --- |
+| **Single-shot ETL / Idle Gap `> 5m` or `> 30m` TTL** | `80%` | `N = 1` (0 hits) | **`1.20x`** (`+20%` write penalty) | **`0.50x`** | **Async Batch (`0.50x`)** wins for offline jobs; omit explicit `cache_control` (`1.00x`) for real-time single-shot calls |
+| **2-Turn Verification Pair** | `80%` | `N = 2` (1 write, 1 hit) | `0.74x` | **`0.50x`** | **Async Batch (`0.50x`)** if 24h latency is acceptable; Real-Time Caching saves `26%` vs uncached `1.00x` |
+| **4-Turn Short Debug Loop** | `80%` | `N = 4` (1 write, 3 hits) | `0.51x` | `0.50x` | **Input Break-Even Zone** (`~4–5` turns; Batch still discounts output tokens by `0.50x` when output volume is large) |
+| **5-Turn Tool-Use Agent** | `80%` | `N = 5` (1 write, 4 hits) | **`0.46x`** | `0.50x` | **Real-Time `0.1x` Caching** beats Batch on input cost while delivering immediate streaming tool execution |
+| **10-Turn Feature Iteration** | `80%` | `N = 10` (1 write, 9 hits) | **`0.37x`** | `0.50x` | **Real-Time `0.1x` Caching** (`26%` lower input cost than Batch `0.50x`, `63%` lower than uncached `1.00x`) |
+| **25-Turn Claude Code / Codex Repo Session** | `90%` | `N = 25` (1 write, 24 hits) | **`0.23x`** | `0.50x` | **Real-Time `0.1x` Caching** cuts effective input multiplier to less than half of Batch with real-time interactivity |
+| **Output-Heavy Generation / Bulk Translation** | `20%` | Any `N` | `0.82x–1.05x` input; `1.0x` std output | **`0.50x` input & `0.50x` std output** | **Async Batch (`0.50x`)** wins whenever output tokens dominate total spend and 24h turnaround fits SLA |
+
+Full dual-protocol workstation architecture & cache TTL analysis: **[amdmsz.github.io/claude-code-dual-protocol/](https://amdmsz.github.io/claude-code-dual-protocol/)** · **[Prompt Cache Hit-Rate & Leak Analyzer](https://docs.byesu.com/en/tools/prompt-cache-analyzer)**.
 
 ---
 
@@ -349,6 +406,7 @@ All 9 interactive engineering utilities on `docs.byesu.com` run client-side in b
 - **Gateway & flagship comparisons**: [Byesu vs OpenRouter](https://docs.byesu.com/en/compare/byesu-vs-openrouter) · [OpenRouter Alternatives](https://docs.byesu.com/en/compare/openrouter-alternatives) · [Claude Code API Gateways](https://docs.byesu.com/en/compare/claude-code-api-gateways) · [Claude Opus 5.5 vs GPT-6.2](https://docs.byesu.com/en/compare/claude-opus-5-5-vs-gpt-6-2) · [GPT-6.2 vs DeepSeek V4](https://docs.byesu.com/en/compare/gpt-6-2-vs-deepseek-v4) · [Sonnet 5.5 vs DeepSeek V4](https://docs.byesu.com/en/compare/claude-sonnet-5-5-vs-deepseek-v4) · [Cursor vs Claude Code vs Cline](https://docs.byesu.com/en/compare/cursor-vs-claude-code-vs-cline) · [Image API Pricing](https://docs.byesu.com/en/compare/image-video-api-pricing)
 - **Migration, latency & caching deep dives**: [OpenAI Dec 11 Shutdown Migration (`gpt-5` / `o3-pro` → `gpt-6.2-sol`)](https://docs.byesu.com/en/guide/openai-gpt-5-o3-shutdown-2026-12-11) · [Claude 5m vs GPT-6.2 30m Prompt Cache TTL Break-Even](https://docs.byesu.com/en/articles/claude-5m-vs-gpt-30m-prompt-cache-ttl) · [Dec 2026 46-Model Production Latency Report](https://docs.byesu.com/en/articles/llm-api-latency-uptime-december-2026)
 - **34 code-level API error guides**: <https://docs.byesu.com/en/errors>
+- **Static LLM API Engineering & Specification Hub (`amdmsz.github.io`)**: [Suite Overview](https://amdmsz.github.io/) · [Dec 2026–Q1 2027 Deprecation Matrix & JSON](https://amdmsz.github.io/llm-deprecations-2026/) · [5-Probe Gateway Verification Protocol](https://amdmsz.github.io/llm-gateway-verification/) · [Claude Code Dual-Protocol & Batch `0.5x` vs Cache `0.1x` Matrix](https://amdmsz.github.io/claude-code-dual-protocol/)
 - **Machine-readable API, deprecations & LLM discovery**: <https://byesu.com/openapi.json> · <https://byesu.com/llms.txt> · <https://docs.byesu.com/data/deprecations-2026.json>
 
 ---
