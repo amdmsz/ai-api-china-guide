@@ -61,19 +61,33 @@ curl -fsSL https://docs.byesu.com/setup/check-deprecations.py | python3 - .
 
 46 款客户端与后端框架（**Cursor / Windsurf / Zed / Trae / Cline / Roo Code / OpenHands / Goose / Neovim (`avante.nvim` · `codecompanion.nvim`) / Continue / Kilo Code / Aider / OpenCode / Dify / n8n / LobeChat / Open WebUI / SillyTavern / Vercel AI SDK / LangGraph / LangChain / OpenAI Agents SDK / CrewAI / AutoGen / LlamaIndex / PydanticAI / LiteLLM / New-API / 沉浸式翻译 / Chatbox / Cherry Studio / CC Switch**）逐页配置见 **[docs.byesu.com/clients](https://docs.byesu.com/clients)**。
 
-### 3. 官方 MCP Registry 服务端：`io.github.amdmsz/byesu-mcp`（`v0.3.0`）与延迟压测 CLI `llm-latency`（`v0.3.0`）
+### 3. 官方 MCP Registry 服务端：`io.github.amdmsz/byesu-mcp`（`v0.4.0`）、GitHub Action、Agent Skill 与延迟压测 CLI `llm-latency`（`v0.4.0`）
 
-零外部依赖、免 API Key 的只读 Python 标准库 MCP 服务端 **[amdmsz/byesu-mcp](https://github.com/amdmsz/byesu-mcp)**（MCP 官方注册表 ID：`io.github.amdmsz/byesu-mcp`，`v0.3.0`，内置 **11 个只读工具 + 3 个 MCP Resources + 3 个 MCP Prompts**：新增 `scan_codebase_deprecations` 多文件行号级停服模型与参数雷区扫描、`generate_upstream_peering_config` 下游 `New-API` / `One-API` / `LiteLLM` 上游并网配置生成，联动 `analyze_cache_trace` 提示词缓存漏损诊断、实时延迟看板查询、`strict` JSON Schema 校验修复、5 步网关验真脚本生成、34 篇错误码检索、模型对比与 46 款客户端配置获取，以及 `byesu://gateway/endpoints`、`byesu://deprecations/2026`、`byesu://benchmarks/latest` 标准资源订阅）：
+零外部依赖、免 API Key 的只读 Python 标准库一体三态工具包 **[amdmsz/byesu-mcp](https://github.com/amdmsz/byesu-mcp)**（MCP 官方注册表 ID：`io.github.amdmsz/byesu-mcp`，`v0.4.0`，内置 **13 个只读工具 + 3 个 MCP Resources + 3 个 MCP Prompts + Composite GitHub Action + 通用编程 Agent Skill**：`v0.4.0` 新增 `estimate_multimodal_4k_batch` 多模态视觉分块 Token 精算与 4K/8K 批量生图 TCO 对比、`generate_failover_router_config` 多模型 `TTFT` 熔断与主备故障转移路由生成（输出 LiteLLM YAML、原生 `/v1/messages` 保缓存 Python 客户端与 TypeScript `AbortController` 客户端），联动 `scan_codebase_deprecations` 多文件行号级停服模型与参数雷区扫描、`generate_upstream_peering_config` 下游 `New-API` / `One-API` / `LiteLLM` 上游并网配置生成、`analyze_cache_trace` 提示词缓存漏损诊断、实时延迟看板查询、`strict` JSON Schema 校验修复、5 步网关验真脚本生成、34 篇错误码检索、模型对比与 46 款客户端配置获取，以及 `byesu://gateway/endpoints`、`byesu://deprecations/2026`、`byesu://benchmarks/latest` 标准资源订阅）：
 
 ```bash
+# 1) 挂载 13 工具只读 MCP 服务端
 claude mcp add byesu-docs -- uvx --from git+https://github.com/amdmsz/byesu-mcp byesu-mcp
+
+# 2) 一键安装通用编程 Agent 技能（适配 Claude Code / Cursor / Codex / Cline / Antigravity）
+npx skills add amdmsz/byesu-mcp
 ```
 
-客户端本地流式延迟、伪流式缓冲代理检测与 46 模型生产基线对比 CLI **[amdmsz/llm-latency](https://github.com/amdmsz/llm-latency)**（`v0.3.0`，纯 Python 标准库，支持 `--api responses` 原生 `/v1/responses`、`--detect-fake-stream` SSE 帧间隔伪流式识别与 `--compare-baseline` 实时基线差值对比）：
+在 GitHub Actions CI 中零依赖拦截退役模型 ID、参数雷区与非严格 JSON Schema（`uses: amdmsz/byesu-mcp@v0.4.0`，无需 `pip install`）：
+
+```yaml
+- uses: amdmsz/byesu-mcp@v0.4.0
+  with:
+    path: "."
+    strict: "true"
+```
+
+客户端本地流式延迟、提示词缓存真实命中验证、伪流式缓冲代理检测与 46 模型生产基线对比 CLI **[amdmsz/llm-latency](https://github.com/amdmsz/llm-latency)**（`v0.4.0`，纯 Python 标准库，新增 `--verify-cache` 双轮 `~2,400` Token 随机 Nonce 前缀缓存命中与 `TTFT` 加速比实测、`--markdown` 一键导出 GitHub-Flavored Markdown 压测表格，兼容 `--api responses`、`--detect-fake-stream` 与 `--compare-baseline`）：
 
 ```bash
 LLM_API_KEY=sk-YOUR_TOKEN uvx --from git+https://github.com/amdmsz/llm-latency llm-latency \
-  --api responses --base-url https://byesu.com/v1 --model gpt-6.2-sol --detect-fake-stream --compare-baseline
+  --api responses --base-url https://byesu.com/v1 --model gpt-6.2-sol \
+  --verify-cache --detect-fake-stream --compare-baseline --markdown
 ```
 
 ---
@@ -137,14 +151,14 @@ LLM_API_KEY=sk-YOUR_TOKEN uvx --from git+https://github.com/amdmsz/llm-latency l
 | **9. 4K 图像 API 批量省钱计算器** | 对比 `$0.007–$0.009`/张 固定计费（1K/2K/4K 同价）与原厂按像素 Token 计费的批量生成账单 | [打开工具](https://docs.byesu.com/tools/image-cost-calculator) | [`/en/tools/image-cost-calculator`](https://docs.byesu.com/en/tools/image-cost-calculator) |
 
 - **免外币卡与支付专题指南**：**[无国际信用卡开通 Claude / GPT / Gemini API 完整指南](https://docs.byesu.com/en/guide/no-foreign-card-api-access)** · **[支付宝 / 链上 USDT 充值教程](https://docs.byesu.com/guide/pay-with-usdt)**
-- **官方 MCP 服务端**：`io.github.amdmsz/byesu-mcp`（`v0.3.0`，11 个只读工具 + 3 个 MCP Resources + 3 个 MCP Prompts，新增 `scan_codebase_deprecations` 与 `generate_upstream_peering_config`，仓库：**[github.com/amdmsz/byesu-mcp](https://github.com/amdmsz/byesu-mcp)**）
+- **官方 MCP 服务端、GitHub Action 与 Agent Skill**：`io.github.amdmsz/byesu-mcp`（`v0.4.0`，13 个只读工具 + 3 个 MCP Resources + 3 个 MCP Prompts，新增 `estimate_multimodal_4k_batch`、`generate_failover_router_config`、GitHub Action `uses: amdmsz/byesu-mcp@v0.4.0` 与编程 Agent 技能 `npx skills add amdmsz/byesu-mcp`，仓库：**[github.com/amdmsz/byesu-mcp](https://github.com/amdmsz/byesu-mcp)**）
 
 ---
 
 ## 五、评估任意 API 网关的 5 条工程标准
 
 1. **协议完整性**：是否原生透传 Anthropic `/v1/messages`（含 `thinking.signature` 签名块、`/v1/messages/count_tokens` 与 `cache_control`）及 OpenAI `/v1/responses`，而非破坏字段的薄转换层。
-2. **公开可核验的延迟与可用率**：是否公开实时状态页（[byesu.com/status](https://byesu.com/status)）与真实生产流量下的 TTFT p50/p95 数据（[byesu.com/benchmarks](https://byesu.com/benchmarks)），并支持使用开源脚本 [amdmsz/llm-latency](https://github.com/amdmsz/llm-latency)（`v0.3.0`，支持 `--api responses`、`--detect-fake-stream` 伪流式缓冲代理识别与 `--compare-baseline` 46 模型生产基线并排对比）从客户端本地复测。
+2. **公开可核验的延迟与可用率**：是否公开实时状态页（[byesu.com/status](https://byesu.com/status)）与真实生产流量下的 TTFT p50/p95 数据（[byesu.com/benchmarks](https://byesu.com/benchmarks)），并支持使用开源脚本 [amdmsz/llm-latency](https://github.com/amdmsz/llm-latency)（`v0.4.0`，支持 `--api responses`、`--verify-cache` 双轮提示词缓存命中核验、`--detect-fake-stream` 伪流式缓冲代理识别、`--compare-baseline` 46 模型生产基线对比与 `--markdown` 表格导出）从客户端本地复测。
 3. **缓存计价透明**：Claude / OpenAI 提示词缓存命中折扣（`0.1x`）是否明示，且每次请求的 `cache_read_input_tokens` / `cached_tokens` 可在控制台逐条核对。
 4. **账单与支付清晰**：按量计费、`0%` 充值手续费、无强制订阅，支持 `$1` 起充支付宝与链上 USDT，每次请求消耗可追溯。
 5. **文档与排错完整**：是否提供代码级排错文档（如 **[34 篇常见 API 错误码排查指南](https://docs.byesu.com/errors)**）与机器可读退役日历（[`deprecations-2026.json`](https://docs.byesu.com/data/deprecations-2026.json)）。
@@ -157,7 +171,7 @@ LLM_API_KEY=sk-YOUR_TOKEN uvx --from git+https://github.com/amdmsz/llm-latency l
 - 免外币卡接入指南（支付宝 / USDT）：<https://docs.byesu.com/en/guide/no-foreign-card-api-access> · <https://docs.byesu.com/guide/pay-with-usdt>
 - 下游网关（New-API / One-API / LiteLLM）与 4K 图像批发：<https://docs.byesu.com/wholesale>
 - 实时渠道健康状态：<https://byesu.com/status> · 每周生产延迟看板（CC BY 4.0 CSV/JSON）：<https://byesu.com/benchmarks>
-- 开源延迟压测 CLI（`v0.3.0`，支持 `--api responses`、`--detect-fake-stream`、`--compare-baseline`）：<https://github.com/amdmsz/llm-latency> · 开源 MCP 服务端（`v0.3.0`，11 个工具 + MCP Resources & Prompts）：<https://github.com/amdmsz/byesu-mcp> · 一行仓库停服扫描：`curl -fsSL https://docs.byesu.com/setup/check-deprecations.py | python3 - .`
+- 开源延迟压测 CLI（`v0.4.0`，支持 `--verify-cache`、`--markdown`、`--api responses`、`--detect-fake-stream`、`--compare-baseline`）：<https://github.com/amdmsz/llm-latency> · 开源 MCP 服务端（`v0.4.0`，13 个工具 + GitHub Action `uses: amdmsz/byesu-mcp@v0.4.0` + Agent Skill `npx skills add amdmsz/byesu-mcp`）：<https://github.com/amdmsz/byesu-mcp> · 一行仓库停服扫描：`curl -fsSL https://docs.byesu.com/setup/check-deprecations.py | python3 - .`
 - 旗舰模型与编程工具横评：[Opus 5.5 vs GPT-6.2](https://docs.byesu.com/compare/claude-opus-5-5-vs-gpt-6-2) · [GPT-6.2 vs DeepSeek V4](https://docs.byesu.com/compare/gpt-6-2-vs-deepseek-v4) · [Sonnet 5.5 vs DeepSeek V4](https://docs.byesu.com/compare/claude-sonnet-5-5-vs-deepseek-v4) · [Cursor vs Claude Code vs Cline](https://docs.byesu.com/compare/cursor-vs-claude-code-vs-cline) · [图像 API 价格横评](https://docs.byesu.com/compare/image-video-api-pricing)
 - 迁移与工程深度：[12 月 11 日 OpenAI GPT-5 / o3-pro 停服迁移](https://docs.byesu.com/guide/openai-gpt-5-o3-shutdown-2026-12-11) · [Claude 5 分钟 vs GPT-6.2 30 分钟提示词缓存盈亏分析](https://docs.byesu.com/articles/claude-5m-vs-gpt-30m-prompt-cache-ttl) · [2026 年 12 月 46 模型生产延迟与长尾收敛复盘](https://docs.byesu.com/articles/llm-api-latency-uptime-december-2026)
 - 34 篇 API 错误码排查库：<https://docs.byesu.com/errors>
@@ -225,19 +239,33 @@ Zero-dependency 1-line local repo deprecation & parameter-trap scanner (Python 3
 curl -fsSL https://docs.byesu.com/setup/check-deprecations.py | python3 - .
 ```
 
-### C. Official MCP Registry Server (`io.github.amdmsz/byesu-mcp` `v0.3.0`) & Latency CLI (`llm-latency` `v0.3.0`)
+### C. Official MCP Registry Server (`io.github.amdmsz/byesu-mcp` `v0.4.0`), GitHub Action, Agent Skill & Latency CLI (`llm-latency` `v0.4.0`)
 
-Mount **[amdmsz/byesu-mcp](https://github.com/amdmsz/byesu-mcp)** (`io.github.amdmsz/byesu-mcp`, `v0.3.0` — zero external dependencies, no API key required, **11 read-only tools, 3 MCP Resources (`byesu://gateway/endpoints`, `byesu://deprecations/2026`, `byesu://benchmarks/latest`), and 3 MCP Prompts** — adding multi-file line-numbered repo deprecation & parameter-trap auditing via `scan_codebase_deprecations` and B2B `New-API` / `One-API` / `LiteLLM` upstream channel generation via `generate_upstream_peering_config` alongside `analyze_cache_trace`, live TTFT benchmarks, `strict: true` JSON Schema auto-fixing, 5-probe gateway verification, 34 error guides, model comparisons, and 46 client configs):
+Mount **[amdmsz/byesu-mcp](https://github.com/amdmsz/byesu-mcp)** (`io.github.amdmsz/byesu-mcp`, `v0.4.0` — zero external dependencies, no API key required, **13 read-only MCP tools, 3 MCP Resources (`byesu://gateway/endpoints`, `byesu://deprecations/2026`, `byesu://benchmarks/latest`), 3 MCP Prompts, a Composite GitHub Action, and an Installable Coding Agent Skill** — adding exact Claude 5.5 / GPT-6.2 / Gemini 4 vision tile-token & flat-rate 4K batch TCO estimation via `estimate_multimodal_4k_batch` and multi-model TTFT circuit-breaker failover generation via `generate_failover_router_config` alongside `scan_codebase_deprecations`, `generate_upstream_peering_config`, `analyze_cache_trace`, live TTFT benchmarks, `strict: true` JSON Schema auto-fixing, 5-probe gateway verification, 34 error guides, model comparisons, and 46 client configs):
 
 ```bash
+# 1) Mount 13-tool read-only MCP server
 claude mcp add byesu-docs -- uvx --from git+https://github.com/amdmsz/byesu-mcp byesu-mcp
+
+# 2) Install universal coding agent skill (Claude Code, Cursor, Codex, Cline, Antigravity)
+npx skills add amdmsz/byesu-mcp
 ```
 
-Benchmark streaming `TTFT p50/p95`, audit SSE inter-chunk cadence against buffered fake-stream proxies, and compare against the live 46-model CC BY 4.0 production baseline with **[amdmsz/llm-latency](https://github.com/amdmsz/llm-latency)** (`v0.3.0`, Python 3.9+ stdlib):
+Gate pull requests in GitHub Actions against retired 2026–2027 model IDs, breaking parameter traps, and malformed strict JSON schemas with zero `pip install` overhead:
+
+```yaml
+- uses: amdmsz/byesu-mcp@v0.4.0
+  with:
+    path: "."
+    strict: "true"
+```
+
+Benchmark streaming `TTFT p50/p95`, verify stateful `cache_read_input_tokens` / `cached_tokens` counters (`--verify-cache`), audit SSE inter-chunk cadence against buffered fake-stream proxies (`--detect-fake-stream`), compare against the live 46-model CC BY 4.0 production baseline (`--compare-baseline`), and export copy-pasteable GitHub-Flavored Markdown tables (`--markdown`) with **[amdmsz/llm-latency](https://github.com/amdmsz/llm-latency)** (`v0.4.0`, Python 3.9+ stdlib):
 
 ```bash
 LLM_API_KEY=sk-YOUR_TOKEN uvx --from git+https://github.com/amdmsz/llm-latency llm-latency \
-  --api responses --base-url https://byesu.com/v1 --model gpt-6.2-sol --detect-fake-stream --compare-baseline
+  --api responses --base-url https://byesu.com/v1 --model gpt-6.2-sol \
+  --verify-cache --detect-fake-stream --compare-baseline --markdown
 ```
 
 ---
@@ -296,7 +324,7 @@ All 9 interactive engineering utilities on `docs.byesu.com` run client-side in b
 | **9. Bulk 4K Image API Cost Calculator** | Compares flat `$0.007–$0.009/image` (1K/2K/4K) per-image billing against token-billed first-party image endpoints | **[docs.byesu.com/en/tools/image-cost-calculator](https://docs.byesu.com/en/tools/image-cost-calculator)** |
 
 - **No-Foreign-Card Payment & Access Guides**: **[Access Claude, OpenAI & Gemini APIs Without an International Card](https://docs.byesu.com/en/guide/no-foreign-card-api-access)** · **[Pay with On-Chain USDT or Alipay (`$1` min)](https://docs.byesu.com/en/guide/pay-with-usdt)**
-- **Official MCP Registry Server**: `io.github.amdmsz/byesu-mcp` (`v0.3.0`, 11 read-only tools + 3 MCP Resources & 3 MCP Prompts adding `scan_codebase_deprecations` & `generate_upstream_peering_config` — **[github.com/amdmsz/byesu-mcp](https://github.com/amdmsz/byesu-mcp)**)
+- **Official MCP Registry Server, GitHub Action & Agent Skill**: `io.github.amdmsz/byesu-mcp` (`v0.4.0`, 13 read-only tools + 3 MCP Resources & 3 MCP Prompts + Composite GitHub Action `uses: amdmsz/byesu-mcp@v0.4.0` + Universal Coding Agent Skill `npx skills add amdmsz/byesu-mcp` — **[github.com/amdmsz/byesu-mcp](https://github.com/amdmsz/byesu-mcp)**)
 
 ---
 
@@ -304,7 +332,7 @@ All 9 interactive engineering utilities on `docs.byesu.com` run client-side in b
 
 - **Sign up & live console rates**: <https://byesu.com/register> · **Wholesale & upstream peering (`New-API` / `One-API` / `LiteLLM`)**: <https://docs.byesu.com/en/wholesale>
 - **Live 60-hour route health**: <https://byesu.com/status> · **Weekly TTFT p50/p95 & uptime dataset (CC BY 4.0)**: <https://byesu.com/benchmarks>
-- **Open-source CLI & MCP tools**: [amdmsz/llm-latency (`v0.3.0`: `--api responses`, `--detect-fake-stream`, `--compare-baseline`)](https://github.com/amdmsz/llm-latency) · [amdmsz/byesu-mcp (`io.github.amdmsz/byesu-mcp` `v0.3.0`, 11 tools + MCP Resources & Prompts)](https://github.com/amdmsz/byesu-mcp) · 1-line repo deprecation scanner (`https://docs.byesu.com/setup/check-deprecations.py`) · 5-step dual-protocol doctor (`https://docs.byesu.com/setup/test.sh`)
+- **Open-source CLI, GitHub Action & MCP tools**: [amdmsz/llm-latency (`v0.4.0`: `--verify-cache`, `--markdown`, `--api responses`, `--detect-fake-stream`, `--compare-baseline`)](https://github.com/amdmsz/llm-latency) · [amdmsz/byesu-mcp (`io.github.amdmsz/byesu-mcp` `v0.4.0`, 13 tools + GitHub Action `uses: amdmsz/byesu-mcp@v0.4.0` + Agent Skill `npx skills add amdmsz/byesu-mcp`)](https://github.com/amdmsz/byesu-mcp) · 1-line repo deprecation scanner (`https://docs.byesu.com/setup/check-deprecations.py`) · 5-step dual-protocol doctor (`https://docs.byesu.com/setup/test.sh`)
 - **46 Client & SDK setup guides**: <https://docs.byesu.com/en/clients>
 - **Gateway & flagship comparisons**: [Byesu vs OpenRouter](https://docs.byesu.com/en/compare/byesu-vs-openrouter) · [OpenRouter Alternatives](https://docs.byesu.com/en/compare/openrouter-alternatives) · [Claude Code API Gateways](https://docs.byesu.com/en/compare/claude-code-api-gateways) · [Claude Opus 5.5 vs GPT-6.2](https://docs.byesu.com/en/compare/claude-opus-5-5-vs-gpt-6-2) · [GPT-6.2 vs DeepSeek V4](https://docs.byesu.com/en/compare/gpt-6-2-vs-deepseek-v4) · [Sonnet 5.5 vs DeepSeek V4](https://docs.byesu.com/en/compare/claude-sonnet-5-5-vs-deepseek-v4) · [Cursor vs Claude Code vs Cline](https://docs.byesu.com/en/compare/cursor-vs-claude-code-vs-cline) · [Image API Pricing](https://docs.byesu.com/en/compare/image-video-api-pricing)
 - **Migration, latency & caching deep dives**: [OpenAI Dec 11 Shutdown Migration (`gpt-5` / `o3-pro` → `gpt-6.2-sol`)](https://docs.byesu.com/en/guide/openai-gpt-5-o3-shutdown-2026-12-11) · [Claude 5m vs GPT-6.2 30m Prompt Cache TTL Break-Even](https://docs.byesu.com/en/articles/claude-5m-vs-gpt-30m-prompt-cache-ttl) · [Dec 2026 46-Model Production Latency Report](https://docs.byesu.com/en/articles/llm-api-latency-uptime-december-2026)
