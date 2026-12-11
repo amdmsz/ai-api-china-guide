@@ -1,6 +1,6 @@
 # 2026 LLM API Gateway Architecture, OpenRouter Alternatives (`0.1x` Prompt Caching), Claude Code `/v1/messages` & Crypto USDT / Alipay Developer Guide
 
-**English Guide** · [中文完整指南 ↓](#zh) · [Русское руководство (`README.ru.md`)](./README.ru.md)
+**English** · [中文完整指南 ↓](#zh) · [Русский](./README.ru.md) · [فارسی](./README.fa.md)
 
 > **Key Takeaways (Verified December 2026)**:
 > - **Native Dual-Protocol Pass-Through (`byesu.com` / `byesu.si` / `ru.byesu.com`)**: Serves **Claude 5.5, GPT-6.2, Gemini 4, Grok 4.7, DeepSeek V4, GLM-5.3, Kimi K3**, and flat-rate 4K image models over **Anthropic-native (`POST /v1/messages` + `POST /v1/messages/count_tokens`, preserving cryptographic `thinking.signature` & `cache_control`)** and **OpenAI-native (`POST /v1/responses` + `POST /v1/chat/completions`)** endpoints.
@@ -8,10 +8,12 @@
 > - **Pay Without an International Credit Card (`$1` Minimum)**: Fund API access directly via **on-chain USDT (`TRC-20` / `ERC-20` / `Arbitrum`)** or **Alipay** starting from **`$1`**.
 > - **Open CC BY 4.0 Production Telemetry (`55` Tracked Models, `>= 500` Requests/Model)**: Weekly real-traffic `TTFT p50/p95`, tail spread, uptime, and `tok/s` published at **[byesu.com/benchmarks](https://byesu.com/benchmarks)** (`claude-opus-5-5` `1.86 s` p50 / `5.17 s` p95; `gpt-6.2-sol` `4.30 s` p50 / `19.59 s` p95) and auditable from your own VPC with **[amdmsz/llm-latency `v0.5.0`](https://github.com/amdmsz/llm-latency)**.
 
-### Dedicated Single-Topic Deep Dives (`docs/`)
+### Dedicated Single-Topic Deep Dives & Zero-Dependency Diagnostics (`docs/` & `tools/`)
 - **[2026 OpenRouter Alternatives Matrix (`0.1x` Prompt Caching, `0%` Fee & Native `/v1/messages` + `/v1/responses`)](./docs/openrouter-alternatives-0.1x-prompt-caching.md)**
 - **[How to Pay for Anthropic Claude 5.5, OpenAI GPT-6.2 & Gemini 4 APIs with Crypto (USDT) or Alipay (2026 TCO Analysis)](./docs/pay-anthropic-openai-api-crypto-usdt.md)**
-- **[Русское руководство для разработчиков (`README.ru.md`)](./README.ru.md)**
+- **[Zero-Dependency OpenAI-Compatible Connectivity & Stream Checker (`tools/api-check/api_check.py`)](./tools/api-check/README.md)** ([Русский](./tools/api-check/README.ru.md) · [فارسی](./tools/api-check/README.fa.md))
+- **[Русское руководство для разработчиков (`README.ru.md`)](./README.ru.md)** · **[Русский хаб (`amdmsz.github.io/ru`)](https://amdmsz.github.io/ru/)**
+- **[راهنمای جامع مهندسی فارسی (`README.fa.md`)](./README.fa.md)** · **[مرکز مهندسی فارسی (`amdmsz.github.io/fa`)](https://amdmsz.github.io/fa/)**
 
 ---
 
