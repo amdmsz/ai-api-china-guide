@@ -15,7 +15,7 @@
 | --- | --- | --- | --- | --- | --- |
 | **Virtual Prepaid USD Cards** | `$10–$25` issuance + monthly maintenance fees | `3.5%–8.0%` combined load + FX fee | `$20–$50` | Single vendor per card binding | Frequent BIN range blocks and sudden virtual-card issuer shutdowns stranding prepaid balances |
 | **OpenRouter (USDC / Alipay)** | `$0/mo` | **`5.5%`** Standard (`$0.80` min) / **`8%`** Business + processor spread | `$5+` | OpenAI-compatible + `/api/v1/messages` | `5.5%–8%` fee applies on every credit top-up before a single token is consumed |
-| **Hyperscaler Cloud Resellers (AWS / GCP Invoice)** | Enterprise onboarding / minimum spend | `3%–12%` agency reseller markup | `$100–$500+` | Bedrock SigV4 / Vertex SDK (non-drop-in for Codex `/v1/responses`) | Multi-day KYC contracting; separate cloud SDKs per model family |
+| **Hyperscaler Cloud Billing Partners (AWS / GCP Invoice)** | Enterprise onboarding / minimum spend | `3%–12%` agency billing partner markup | `$100–$500+` | Bedrock SigV4 / Vertex SDK (non-drop-in for Codex `/v1/responses`) | Multi-day KYC contracting; separate cloud SDKs per model family |
 | **Byesu API (`byesu.com` — On-Chain USDT & Alipay)** | **`$0/mo`** (no subscription, no expiry lock-in) | **`0%` platform credit top-up fee** (only standard network gas on USDT, `~$0.05–$1`) | **`$1.00`** | Native Anthropic `/v1/messages` + OpenAI `/v1/responses` + `/v1/chat/completions` + 4K `/v1/images` | Instant automated settlement; promotional bonus credits carry no cash withdrawal value; balance refund requests handled case-by-case |
 
 ---
