@@ -9,11 +9,12 @@
 > - **فرمول ضرایب نسبی شفاف (کش `0.05x` و `0.1x`) و کارمزد ۰٪ شارژ**: مدل‌های متنی و کدنویسی صرفاً به‌صورت مصرفی با جدول ضرایب شفاف (**۱ برابر ورودی · ۵ برابر خروجی · ۰.۱ برابر خواندن کش کلود · ۰.۰۵ برابر خواندن کش `gpt-6.3-astra` · ۰.۵ برابر Batch ناهمگام**) بدون مارکاپ `+15%–30%` واسطه‌های محلی محاسبه می‌شوند؛ بدون اشتراک ماهانه (`$0/mo`) و با **کارمزد ۰٪ پلتفرم در زمان شارژ**.
 > - **شارژ آن‌چین تتر (USDT) از حداقل ۱ دلار بدون کارت بانکی بین‌المللی**: پشتیبانی از آدرس اختصاصی دائمی `0x` در **BSC (BEP-20) / Arbitrum One / ERC-20** (بدون نیاز به Memo در ۱۵ تا ۶۰ ثانیه، قابل برداشت مستقیم از صرافی‌های داخلی)، شبکه **TON** (~۱۵ ثانیه با درج Memo) و درگاه **TRC-20** در **[byesu.com/fa](https://byesu.com/fa?aff=RULP&lang=fa)**.
 > - **تله‌متری عمومی ترافیک واقعی با مجوز CC BY 4.0 (`2026-12-12`)**: انتشار هفتگی داده‌های `TTFT p50/p95`، دسترس‌پذیری ۷ روزه و سرعت خروجی `tok/s` در **[byesu.com/benchmarks/fa](https://byesu.com/benchmarks/fa?aff=RULP&lang=fa)** (`claude-opus-5-5` با دسترس‌پذیری ۷ روزه `99.97%` و `1.86 s` p50؛ `gpt-6.2-sol` برابر `4.30 s` p50؛ `deepseek-v4.1-flash` با سرعت `211.0 tok/s`).
-> - **ورک‌فلو آماده ربات تلگرام n8n + ابزارهای متن‌باز ممیزی**: فایل آماده ایمپورت **[`workflows/n8n-persian-telegram-ai-4k-bot.json`](./workflows/n8n-persian-telegram-ai-4k-bot.json)** (ربات تلگرام چندمدلی فارسی + تولید عکس محصول 4K با `$0.007`)، اسکریپت تست ۱۵ ثانیه‌ای **[`tools/api-check/api_check.py`](./tools/api-check/README.fa.md)**، ممیز ۵ مرحله‌ای **[`amdmsz/llm-latency v0.5.0`](https://github.com/amdmsz/llm-latency)** و سرور رسمی MCP **[`io.github.amdmsz/byesu-mcp v0.6.1`](https://github.com/amdmsz/byesu-mcp)**.
+> - **ورک‌فلو آماده ربات تلگرام n8n + ابزارهای متن‌باز ممیزی B2B**: ممیز پیرینگ B2B و تولیدکننده کانفیگ `New-API` / `LiteLLM` **[`tools/b2b-peering-check/b2b_peering_check.py`](./tools/b2b-peering-check/README.md)**، فایل آماده ایمپورت **[`workflows/n8n-persian-telegram-ai-4k-bot.json`](./workflows/n8n-persian-telegram-ai-4k-bot.json)** (ربات تلگرام چندمدلی فارسی + تولید عکس محصول 4K با `$0.007`)، اسکریپت تست ۱۵ ثانیه‌ای **[`tools/api-check/api_check.py`](./tools/api-check/README.fa.md)**، ممیز ۵ مرحله‌ای **[`amdmsz/llm-latency v0.5.0`](https://github.com/amdmsz/llm-latency)** و سرور رسمی MCP **[`io.github.amdmsz/byesu-mcp v0.6.1`](https://github.com/amdmsz/byesu-mcp)**.
 
 ### مشخصات فنی تک‌موضوعی به زبان فارسی (`amdmsz.github.io/fa` — بروزرسانی ۲۰۲۶-۱۲-۱۲)
 - **[دسترسی Day-1 به API مدل GPT-6.3 Astra در ایران بدون کارت ارزی: کانتکست ۱.۰۵ میلیون توکن، کش ۰.۰۵×، Codex CLI و Cursor با تتر ۰٪](https://amdmsz.github.io/fa/gpt-6-3-astra-iran-api.html)**
 - **[مقایسه فنی درگاه‌های API هوش مصنوعی برای توسعه‌دهندگان ایرانی در ۲۰۲۶ (`AvalAI`، `IranRouter`، `1xAi`، `Hormouz AI`، `OpenRouter` و `Byesu`)](https://amdmsz.github.io/fa/iran-ai-api-gateways-comparison-2026.html)**
+- **[معماری آپ‌استریم B2B برای اپراتورهای `New-API` / `LiteLLM`، ربات‌های تلگرام پرترافیک و استودیوهای `n8n` در ایران (کانال `Type-14` کلود ۵.۵ + تصویر 4K با `$0.007` + خزانه‌داری خودکار تتر ۰٪)](https://amdmsz.github.io/fa/b2b-telegram-bot-ai-gateway-upstream-iran.html)**
 - **[آموزش ساخت ربات تلگرام هوش مصنوعی و تولید تصویر 4K ($0.007) با n8n + دانلود مستقیم فایل JSON آماده](https://amdmsz.github.io/fa/n8n-persian-telegram-ai-bot.html)** ([فایل ورک‌فلو در این مخزن](./workflows/n8n-persian-telegram-ai-4k-bot.json))
 - **[مرکز مهندسی متن‌باز API هوش مصنوعی (نمای کلی فارسی)](https://amdmsz.github.io/fa/)**
 - **[راهنمای جامع دسترسی و شارژ API با تتر (USDT BSC / Arbitrum / TON / TRC-20) از ۱ دلار](https://amdmsz.github.io/fa/llm-api-usdt-tether-guide/)**
@@ -81,6 +82,20 @@ python3 api_check.py --model claude-sonnet-5-5
 # 3) خواندن امن کلید در متغیر محیطی و اجرای تست استریم SSE
 printf 'API key (hidden): ' && stty -echo && IFS= read -r OPENAI_API_KEY && stty echo && printf '\n' && export OPENAI_API_KEY
 python3 api_check.py --base-url https://byesu.com/v1 --model claude-sonnet-5-5 --mode stream --run
+```
+
+<div dir="rtl">
+
+### د) ممیز پیرینگ B2B و تولیدکننده کانفیگ `New-API` / `LiteLLM` (`b2b_peering_check.py`)
+
+ابزار تک‌فایلی و بدون وابستگی پایتون ۳ برای اپراتورهای درگاه‌های `New-API` و `LiteLLM` و مالکان ربات‌های تلگرام فارسی: تولید آفلاین تنظیمات کانال `Type-14` + `Type-1` و فایل `config.yaml` بدون نیاز به کلید، و اجرای ممیزی زنده ۳ نقطه‌ای (`/v1/models`، استریم بومی `/v1/messages` و اسکیمای `strict: true` در `/v1/responses` روی `gpt-6.3-astra`) با خروجی فارسی:
+
+</div>
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/amdmsz/ai-api-china-guide/main/tools/b2b-peering-check/b2b_peering_check.py -o b2b_peering_check.py
+python3 b2b_peering_check.py --lang fa --offline-config-only
+BYESU_API_KEY="sk-YOUR_B2B_TOKEN" python3 b2b_peering_check.py --lang fa --emit-configs
 ```
 
 <div dir="rtl">

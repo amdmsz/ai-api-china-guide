@@ -7,7 +7,7 @@
 > - **Прозрачная мультипликаторная тарификация (кэш `0.05x` и `0.1x`)**: текстовые и кодовые модели тарифицируются строго по фактическому расходу токенов по единой шкале относительных множителей (**вход `1x` · выход `5x` · чтение кэша Anthropic `0.1x` · чтение кэша `gpt-6.3-astra` `0.05x` · асинхронный Batch `0.5x`**) без реселлерской надбавки `+30%–80%`, абонентская плата `$0/мес`.
 > - **Оплата от `$1` по СБП и в USDT (`TON` / `Arbitrum` / `BSC` / `TRC-20`) с `0%` комиссией шлюза**: пополнение рублями из любого банка РФ по СБП на **[byesu.ru/topup](https://byesu.ru/topup)** или напрямую в ончейн **USDT** (`TON` с Memo за `~15 с`; постоянный персональный `0x`-адрес `Arbitrum` / `BSC` / `ERC-20` без Memo за `15–60 с`; касса `TRC-20`) — против `5.5%–8%` комиссии пополнения у OpenRouter.
 > - **Еженедельная открытая телеметрия `CC BY 4.0` (`2026-12-12`)**: публичный срез `TTFT p50/p95`, 7-дневной доступности и `tok/s` на **[byesu.com/benchmarks/ru](https://byesu.com/benchmarks/ru?aff=RULP&lang=ru)** (`claude-opus-5-5`: `99.97%` 7d, `1.86 с` p50 / `5.17 с` p95; `gpt-6.2-sol`: `4.30 с` p50 / `19.59 с` p95; `deepseek-v4.1-flash`: `2.10 с` p50, `211.0 tok/s`).
-> - **Открытый стек диагностики и готовых воркфлоу**: скрипт проверки связности **[`tools/api-check/api_check.py`](./tools/api-check/README.ru.md)**, импортируемый `n8n`-воркфлоу Telegram-бота с 4K-генерацией **[`workflows/n8n-persian-telegram-ai-4k-bot.json`](./workflows/n8n-persian-telegram-ai-4k-bot.json)**, 5-этапный верификатор **[`amdmsz/llm-latency v0.5.0`](https://github.com/amdmsz/llm-latency)** (`--full-audit`) и официальный сервер MCP Registry **[`io.github.amdmsz/byesu-mcp v0.6.1`](https://github.com/amdmsz/byesu-mcp)** (`15` инструментов).
+> - **Открытый стек диагностики и готовых воркфлоу**: B2B-аудитор и генератор конфигов `New-API` / `LiteLLM` **[`tools/b2b-peering-check/b2b_peering_check.py`](./tools/b2b-peering-check/README.md)**, скрипт проверки связности **[`tools/api-check/api_check.py`](./tools/api-check/README.ru.md)**, импортируемый `n8n`-воркфлоу Telegram-бота с 4K-генерацией **[`workflows/n8n-persian-telegram-ai-4k-bot.json`](./workflows/n8n-persian-telegram-ai-4k-bot.json)**, 5-этапный верификатор **[`amdmsz/llm-latency v0.5.0`](https://github.com/amdmsz/llm-latency)** (`--full-audit`) и официальный сервер MCP Registry **[`io.github.amdmsz/byesu-mcp v0.6.1`](https://github.com/amdmsz/byesu-mcp)** (`15` инструментов).
 
 ### Профильные русскоязычные спецификации (`amdmsz.github.io/ru` — обновлено 2026-12-12)
 - **[GPT-6.3 Astra API из России без VPN: `/v1/responses` для Codex CLI и Cursor, `1.05M` контекст, кэш `0.05x` и `ru.byesu.com`](https://amdmsz.github.io/ru/gpt-6-3-astra-russia-api.html)**
@@ -70,6 +70,16 @@ curl -fsSL https://docs.byesu.com/setup/doctor-env.py | python3
 
 # 3) Сканер репозитория на отключённые модели 11 и 15 декабря 2026 г.
 curl -fsSL https://docs.byesu.com/setup/check-deprecations.py | python3 - .
+```
+
+### D. B2B-аудитор апстрима и генератор конфигов `New-API` / `LiteLLM` (`b2b_peering_check.py`)
+
+Однофайловый CLI на стандартной библиотеке Python 3 (`0` внешних зависимостей) для владельцев Telegram-ботов и операторов `New-API` / `LiteLLM`: генерирует настройки каналов `Type-14` + `Type-1` и боевой `config.yaml` (даже без ключа), а при наличии `BYESU_API_KEY` проверяет `/v1/models`, нативный SSE `/v1/messages` и `strict: true` JSON Schema на `gpt-6.3-astra`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/amdmsz/ai-api-china-guide/main/tools/b2b-peering-check/b2b_peering_check.py -o b2b_peering_check.py
+python3 b2b_peering_check.py --lang ru --offline-config-only
+BYESU_API_KEY="sk-ВАШ_КЛЮЧ" python3 b2b_peering_check.py --lang ru --emit-configs
 ```
 
 ---
