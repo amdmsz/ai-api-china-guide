@@ -1,19 +1,22 @@
-# Руководство по двупротокольному LLM API-шлюзу 2026: Claude Code `/v1/messages`, OpenAI `/v1/responses`, прямой узел `ru.byesu.com` (без обрывов ТСПУ), кэш `0.1x`, USDT и СБП (2026-12)
+# Руководство по двупротокольному LLM API-шлюзу 2026: Day-1 `GPT-6.3 Astra` (`0.05x` кэш), Claude Code `/v1/messages`, прямой узел `ru.byesu.com` (без обрывов ТСПУ), СБП и USDT `0%` (2026-12-12)
 
 [English Guide (`README.md`)](./README.md) · [中文完整指南 (`README.md#zh`)](./README.md#zh) · **Русское руководство** · [راهنمای فارسی (`README.fa.md`)](./README.fa.md)
 
 > **Ключевые факты (проверено 12 декабря 2026 г.)**:
-> - **Прямой маршрут для РФ и СНГ (`https://ru.byesu.com`) + нативная двупротокольная архитектура**: стабильное TLS/SSE-соединение без системного VPN и без сбросов длинных стримов на фильтрах ТСПУ. Прямой проброс Anthropic Messages (`POST /v1/messages` + `POST /v1/messages/count_tokens` с сохранением криптоподписи `thinking.signature` и точек `cache_control`) и OpenAI Responses (`POST /v1/responses` + `POST /v1/chat/completions`) для **Claude 5.5, GPT-6.2, Gemini 4, Grok 4.7, DeepSeek V4, GLM-5.3, Kimi K3** и 4K-генерации изображений.
-> - **Прозрачная мультипликаторная тарификация**: текстовые и кодовые модели тарифицируются строго по фактическому расходу токенов за малую долю официального прайса вендоров по единой формуле (**вход `1x` · выход `5x` · чтение из кэша промптов до `0.1x` · асинхронный Batch `0.5x`**), абонентская плата `$0/мес`.
-> - **Оплата от `$1` по СБП и в USDT (`TON` / `Arbitrum` / `TRC-20`) с `0%` комиссией шлюза**: пополнение рублями из любого банка РФ по СБП на **[byesu.ru/topup](https://byesu.ru/topup)** или напрямую в ончейн **USDT** (`TON` с Memo за `~15 с` из Telegram `@wallet` / Tonkeeper / бирж; постоянный персональный `0x`-адрес `Arbitrum` / `BSC` / `ERC-20` без Memo за `15–60 с`; касса `TRC-20`) — против `5.5%–8%` комиссии пополнения у OpenRouter.
-> - **Еженедельная открытая телеметрия `CC BY 4.0` (`55` моделей, `>= 500` вызовов на модель)**: публичный срез `TTFT p50/p95` и `tok/s` на **[byesu.com/benchmarks/ru](https://byesu.com/benchmarks/ru)** (`claude-opus-5-5`: `1.86 с` p50 / `5.17 с` p95; `gpt-6.2-sol`: `4.30 с` p50 / `19.59 с` p95; `deepseek-v4.1-flash`: `204.8 tok/s`).
-> - **Открытый стек локальной диагностики без внешних зависимостей**: скрипт проверки связности **[`tools/api-check/api_check.py`](./tools/api-check/README.ru.md)** (`11 из 11` офлайн-тестов), 5-этапный верификатор шлюзов **[`amdmsz/llm-latency v0.5.0`](https://github.com/amdmsz/llm-latency)** (`--full-audit`) и официальный сервер MCP Registry **[`io.github.amdmsz/byesu-mcp v0.6.1`](https://github.com/amdmsz/byesu-mcp)** (`15` инструментов).
+> - **Прямой L4 TLS SNI-маршрут для РФ и СНГ (`https://ru.byesu.com`) + нативная консоль на 8 языках (`Русский` + `فارسی` RTL)**: стабильное TLS/SSE-соединение через Хельсинки (`ngx_stream_ssl_preread_module`, RTT `12–18 мс` из Москвы/СПб) без системного VPN, без расшифровки TLS на релее и без сбросов длинных стримов на фильтрах ТСПУ. Прямой проброс Anthropic Messages (`POST /v1/messages` + `POST /v1/messages/count_tokens` с сохранением криптоподписи `thinking.signature`) и OpenAI Responses (`POST /v1/responses` + `POST /v1/chat/completions`) для **Day-1 `gpt-6.3-astra` (`1.05M` контекст), Claude 5.5, GPT-6.2, Gemini 4, Grok 4.7, DeepSeek V4, GLM-5.3, Kimi K3** и 4K-генерации изображений.
+> - **Прозрачная мультипликаторная тарификация (кэш `0.05x` и `0.1x`)**: текстовые и кодовые модели тарифицируются строго по фактическому расходу токенов по единой шкале относительных множителей (**вход `1x` · выход `5x` · чтение кэша Anthropic `0.1x` · чтение кэша `gpt-6.3-astra` `0.05x` · асинхронный Batch `0.5x`**) без реселлерской надбавки `+30%–80%`, абонентская плата `$0/мес`.
+> - **Оплата от `$1` по СБП и в USDT (`TON` / `Arbitrum` / `BSC` / `TRC-20`) с `0%` комиссией шлюза**: пополнение рублями из любого банка РФ по СБП на **[byesu.ru/topup](https://byesu.ru/topup)** или напрямую в ончейн **USDT** (`TON` с Memo за `~15 с`; постоянный персональный `0x`-адрес `Arbitrum` / `BSC` / `ERC-20` без Memo за `15–60 с`; касса `TRC-20`) — против `5.5%–8%` комиссии пополнения у OpenRouter.
+> - **Еженедельная открытая телеметрия `CC BY 4.0` (`2026-12-12`)**: публичный срез `TTFT p50/p95`, 7-дневной доступности и `tok/s` на **[byesu.com/benchmarks/ru](https://byesu.com/benchmarks/ru?aff=RULP&lang=ru)** (`claude-opus-5-5`: `99.97%` 7d, `1.86 с` p50 / `5.17 с` p95; `gpt-6.2-sol`: `4.30 с` p50 / `19.59 с` p95; `deepseek-v4.1-flash`: `2.10 с` p50, `211.0 tok/s`).
+> - **Открытый стек диагностики и готовых воркфлоу**: скрипт проверки связности **[`tools/api-check/api_check.py`](./tools/api-check/README.ru.md)**, импортируемый `n8n`-воркфлоу Telegram-бота с 4K-генерацией **[`workflows/n8n-persian-telegram-ai-4k-bot.json`](./workflows/n8n-persian-telegram-ai-4k-bot.json)**, 5-этапный верификатор **[`amdmsz/llm-latency v0.5.0`](https://github.com/amdmsz/llm-latency)** (`--full-audit`) и официальный сервер MCP Registry **[`io.github.amdmsz/byesu-mcp v0.6.1`](https://github.com/amdmsz/byesu-mcp)** (`15` инструментов).
 
-### Профильные русскоязычные спецификации (`amdmsz.github.io/ru`)
+### Профильные русскоязычные спецификации (`amdmsz.github.io/ru` — обновлено 2026-12-12)
+- **[GPT-6.3 Astra API из России без VPN: `/v1/responses` для Codex CLI и Cursor, `1.05M` контекст, кэш `0.05x` и `ru.byesu.com`](https://amdmsz.github.io/ru/gpt-6-3-astra-russia-api.html)**
+- **[Сравнение архитектуры AI API-шлюзов для РФ в конце 2026 (`ProxyAPI`, `RouterAI`, `AITunnel`, `RuAPI`, `OpenRouter`, `Byesu`)](https://amdmsz.github.io/ru/ai-api-gateways-russia-comparison-2026.html)**
+- **[Оптовый AI API-апстрим для владельцев Telegram-ботов и команд (`New-API` / `LiteLLM` Type-14 + `$0.007` 4K + автопополнение USDT `0%`)](https://amdmsz.github.io/ru/telegram-bot-b2b-llm-upstream.html)**
 - **[Открытый инженерный хаб LLM API 2026 (Обзор RU)](https://amdmsz.github.io/ru/)**
-- **[Альтернативы OpenRouter в России и СНГ (декабрь 2026): нативный `/v1/messages`, `/v1/responses`, 0% комиссии и кэш `0.1x`](https://amdmsz.github.io/ru/openrouter-alternatives-russia/)**
+- **[Альтернативы OpenRouter в России и СНГ: нативный `/v1/messages`, `/v1/responses`, 0% комиссии и кэш `0.1x`](https://amdmsz.github.io/ru/openrouter-alternatives-russia/)**
 - **[Настройка Claude Code, Cursor, Cline и OpenCode в РФ: `ANTHROPIC_BASE_URL` и прямой маршрут `ru.byesu.com`](https://amdmsz.github.io/ru/claude-code-cursor-ru-setup/)**
-- **[Оплата API Claude Opus 5.5, GPT-6.2, Gemini 4 и DeepSeek V4 в USDT (`TRC-20` / `TON` / `Arbitrum`) и СБП от `$1` (TCO 2026)](https://amdmsz.github.io/ru/pay-llm-api-usdt-sbp/)**
+- **[Оплата API Claude Opus 5.5, GPT-6.3, Gemini 4 и DeepSeek V4 в USDT (`TRC-20` / `TON` / `Arbitrum`) и СБП от `$1`](https://amdmsz.github.io/ru/pay-llm-api-usdt-sbp/)**
 - **[Интеграция Claude 5.5, GPT-6.2 и 4K генерации изображений (`$0.007–$0.01`/кадр) в n8n, Dify и Telegram-ботов](https://amdmsz.github.io/ru/n8n-dify-telegram-llm-api/)**
 - **[Локальный CLI проверки соединения `tools/api-check` (инструкция RU)](./tools/api-check/README.ru.md)**
 
@@ -40,10 +43,10 @@
 
 ### B. OpenAI Codex CLI (нативный `/v1/responses`), Cursor, n8n и Dify
 
-Настройка `~/.codex/config.toml` с протоколом `wire_api = "responses"` (здесь суффикс `/v1` обязателен):
+Настройка `~/.codex/config.toml` с протоколом `wire_api = "responses"` для нового флагмана **`gpt-6.3-astra`** (кэш `0.05x`, окно `1.05M`; здесь суффикс `/v1` обязателен):
 
 ```toml
-model = "gpt-6.2-sol"
+model = "gpt-6.3-astra"
 model_provider = "byesu"
 
 [model_providers.byesu]
@@ -76,10 +79,10 @@ curl -fsSL https://docs.byesu.com/setup/check-deprecations.py | python3 - .
 | Провайдер | Активные флагманские ID (2026-12) | Протоколы и особенности тарификации |
 | --- | --- | --- |
 | **Anthropic** | `claude-opus-5-5`, `claude-fable-5-2`, `claude-sonnet-5-5`, `claude-haiku-5-5` | Нативный `/v1/messages`, `/v1/messages/count_tokens` и `/v1`; сохранение `thinking.signature` и чтения кэша `0.1x` |
-| **OpenAI** | `gpt-6.2-sol`, `gpt-6.2-astra`, `gpt-6.1-sol`, `gpt-6-astra`, `gpt-6-luna` | Нативный `/v1/responses` (`reasoning.mode: "pro"`) и `/v1/chat/completions`; авто-кэширование префикса до `0.1x` |
-| **Google** | `gemini-4-neon` (`6.55 с` p50), `gemini-4-carbon` (`14.21 с` p50), `gemini-3.8-flash` | Доступны в группе `auto` по умолчанию; контекст `1M+` токенов, относительные мультипликаторы |
-| **xAI / DeepSeek / Zhipu / Moonshot** | `grok-4.7`, `deepseek-v4-pro`, `deepseek-v4.1-flash` (`204.8 tok/s`), `glm-5.3`, `kimi-k3` | `grok-4.7` и `deepseek-v4-*` работают в `auto`; для `glm-5.3` и `kimi-k3` создайте ключ в группе `Glm` / `Kimi` |
-| **Генерация 4K-изображений (группа `media`)** | `gemini-3.1-flash-image-ultra` (`$0.007`/шт.), `gemini-nano-banana-2.1-ultra` (`$0.008`/шт.), `gpt-image-2.5` / `gpt-image-2.6` / `gemini-3.0-pro-image-ultra` (`$0.009`/шт.), `gemini-nano-banana-3-ultra` (`$0.010`/шт., до 8K) | **Фиксированная цена `$0.007–$0.010` за кадр для 1K/2K/4K** (требуется токен группы `media`); ошибочные запросы генерации изображений обычно не тарифицируются (при расхождениях обратитесь в онлайн-поддержку) |
+| **OpenAI** | **`gpt-6.3-astra`** (Day-1, кэш **`0.05x`**), `gpt-6.2-sol`, `gpt-6.2-astra`, `gpt-6.1-sol`, `gpt-6-luna` | Нативный `/v1/responses` (`reasoning.effort: "low".."xhigh"`) и `/v1/chat/completions`; окно `1.05M` токенов и авто-кэширование префикса до `0.05x` |
+| **Google** | `gemini-4-neon` (`6.55 с` p50), `gemini-4-hydrogen-xhigh`, `gemini-4-carbon` (`14.21 с` p50) | Доступны на ключе `auto` по умолчанию; контекст `1M+` токенов, относительные мультипликаторы |
+| **xAI / DeepSeek / Zhipu / Moonshot** | `grok-4.7`, `deepseek-v4-pro`, `deepseek-v4.1-flash` (`211.0 tok/s`), `glm-5.3`, `kimi-k3` | Высокоскоростной потоковый инференс для агентов и коммерческих Telegram-ботов |
+| **Генерация 4K-изображений** | `gemini-3.1-flash-image-ultra` (`$0.007`/шт.), `gemini-nano-banana-2.1-ultra` (`$0.008`/шт.), `gpt-image-2.5` / `gpt-image-2.6` / `gemini-3.0-pro-image-ultra` (`$0.009`/шт.), `gemini-nano-banana-3-ultra` (`$0.010`/шт., до 8K) | **Фиксированная цена `$0.007–$0.010` за кадр для 1K/2K/4K** на едином балансе через `/v1/images/generations`; ошибочные запросы генерации изображений обычно не тарифицируются |
 
 ### Важные дедлайны миграции (декабрь 2026 — январь 2027)
 
@@ -118,8 +121,8 @@ claude mcp add byesu-docs -- uvx --from git+https://github.com/amdmsz/byesu-mcp@
 
 ### Ссылки на документацию и спецификации
 
-- Быстрый старт и регистрация на русском: <https://byesu.com/start?lang=ru> · Прямой узел РФ: <https://ru.byesu.com> · Пополнение СБП: <https://byesu.ru/topup>
+- Русскоязычная консоль (8 языков, включая `Русский` и `فارسی` RTL): <https://byesu.com/ru?aff=RULP&lang=ru> · Персидский портал: <https://byesu.com/fa?aff=RULP&lang=fa> · Прямой узел РФ: <https://ru.byesu.com> · Пополнение СБП: <https://byesu.ru/topup>
 - Русскоязычная документация и калькуляторы: <https://docs.byesu.com/ru/> · Живые бенчмарки: <https://byesu.com/benchmarks/ru>
-- Инженерный хаб спецификаций (`amdmsz.github.io/ru`): [Обзор RU](https://amdmsz.github.io/ru/) · [Альтернативы OpenRouter в РФ](https://amdmsz.github.io/ru/openrouter-alternatives-russia/) · [Настройка Claude Code и Cursor](https://amdmsz.github.io/ru/claude-code-cursor-ru-setup/) · [Оплата USDT и СБП](https://amdmsz.github.io/ru/pay-llm-api-usdt-sbp/) · [n8n, Dify и Telegram](https://amdmsz.github.io/ru/n8n-dify-telegram-llm-api/)
+- Инженерный хаб спецификаций (`amdmsz.github.io/ru`): [GPT-6.3 Astra в РФ](https://amdmsz.github.io/ru/gpt-6-3-astra-russia-api.html) · [Сравнение шлюзов РФ 2026](https://amdmsz.github.io/ru/ai-api-gateways-russia-comparison-2026.html) · [B2B-апстрим Telegram-ботов](https://amdmsz.github.io/ru/telegram-bot-b2b-llm-upstream.html) · [Обзор RU](https://amdmsz.github.io/ru/) · [Альтернативы OpenRouter в РФ](https://amdmsz.github.io/ru/openrouter-alternatives-russia/) · [Настройка Claude Code и Cursor](https://amdmsz.github.io/ru/claude-code-cursor-ru-setup/) · [Оплата USDT и СБП](https://amdmsz.github.io/ru/pay-llm-api-usdt-sbp/) · [n8n, Dify и Telegram](https://amdmsz.github.io/ru/n8n-dify-telegram-llm-api/)
 
 *Лицензия репозитория: [CC0-1.0](./LICENSE) · Инструмент `tools/api-check`: [MIT](./tools/api-check/LICENSE).*

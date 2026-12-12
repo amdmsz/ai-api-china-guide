@@ -2,18 +2,19 @@
 
 **English** · [中文完整指南 ↓](#zh) · [Русский](./README.ru.md) · [فارسی](./README.fa.md)
 
-> **Key Takeaways (Verified December 2026)**:
-> - **Native Dual-Protocol Pass-Through (`byesu.com` / `byesu.si` / `ru.byesu.com`)**: Serves **Claude 5.5, GPT-6.2, Gemini 4, Grok 4.7, DeepSeek V4, GLM-5.3, Kimi K3**, and flat-rate 4K image models over **Anthropic-native (`POST /v1/messages` + `POST /v1/messages/count_tokens`, preserving cryptographic `thinking.signature` & `cache_control`)** and **OpenAI-native (`POST /v1/responses` + `POST /v1/chat/completions`)** endpoints.
-> - **Uniform Relative Token Multipliers (`0%` Top-Up Fee)**: Text and coding models bill strictly pay-as-you-go at a fraction of official vendor list prices using one transparent formula (**`1x` input · `5x` output · `0.1x` cached reads · `0.5x` async batch**), with **`0%` platform credit top-up fee** (vs OpenRouter's `5.5%` Standard / `8%` Business top-up fee) and `$0/mo` subscription lock-in.
-> - **Pay Without an International Credit Card (`$1` Minimum)**: Fund API access directly via **on-chain USDT (`TRC-20` / `ERC-20` / `Arbitrum`)** or **Alipay** starting from **`$1`**.
-> - **Open CC BY 4.0 Production Telemetry (`55` Tracked Models, `>= 500` Requests/Model)**: Weekly real-traffic `TTFT p50/p95`, tail spread, uptime, and `tok/s` published at **[byesu.com/benchmarks](https://byesu.com/benchmarks)** (`claude-opus-5-5` `1.86 s` p50 / `5.17 s` p95; `gpt-6.2-sol` `4.30 s` p50 / `19.59 s` p95) and auditable from your own VPC with **[amdmsz/llm-latency `v0.5.0`](https://github.com/amdmsz/llm-latency)**.
+> **Key Takeaways (Verified 2026-12-12)**:
+> - **Native Dual-Protocol Pass-Through (`byesu.com` / `byesu.si` / `ru.byesu.com`) + Native 8-Language Console (`Русский` & `فارسی` RTL)**: Serves **Day-1 `gpt-6.3-astra` (`1.05M` context, `0.05x` cached input read), Claude 5.5, GPT-6.2, Gemini 4, Grok 4.7, DeepSeek V4, GLM-5.3, Kimi K3**, and flat-rate 4K image models over **Anthropic-native (`POST /v1/messages` + `POST /v1/messages/count_tokens`, preserving cryptographic `thinking.signature` & `cache_control`)** and **OpenAI-native (`POST /v1/responses` + `POST /v1/chat/completions`)** endpoints, with an L4 TLS SNI anti-ТСПУ ingress at **[ru.byesu.com](https://ru.byesu.com)** and native Persian RTL portal at **[byesu.com/fa](https://byesu.com/fa)**.
+> - **Uniform Relative Token Multipliers (`0%` Top-Up Fee)**: Text and coding models bill strictly pay-as-you-go using one transparent relative formula (**`1x` input · `5x` output · `0.1x` Anthropic cached reads · `0.05x` `gpt-6.3-astra` cached reads · `0.5x` async batch**), with **`0%` platform credit top-up fee** (vs OpenRouter's `5.5%` Standard / `8%` Business top-up fee) and `$0/mo` subscription lock-in.
+> - **Pay Without an International Credit Card (`$1` Minimum)**: Fund API access directly via **on-chain USDT (`TON` / `Arbitrum` / `BSC` / `ERC-20` / `TRC-20`)**, **СБП (`byesu.ru/topup`)**, or **Alipay** starting from **`$1`**.
+> - **Open CC BY 4.0 Production Telemetry (`2026-12-12`)**: Weekly real-traffic `TTFT p50/p95`, 7-day availability, and `tok/s` published at **[byesu.com/benchmarks](https://byesu.com/benchmarks)** ([RU](https://byesu.com/benchmarks/ru) · [FA](https://byesu.com/benchmarks/fa): `claude-opus-5-5` `99.97%` 7d, `1.86 s` p50 / `5.17 s` p95; `deepseek-v4.1-flash` `211.0 tok/s`) and auditable from your own VPC with **[amdmsz/llm-latency `v0.5.0`](https://github.com/amdmsz/llm-latency)**.
 
-### Dedicated Single-Topic Deep Dives & Zero-Dependency Diagnostics (`docs/` & `tools/`)
+### Dedicated Single-Topic Deep Dives, n8n Workflows & Zero-Dependency Diagnostics (`docs/`, `workflows/` & `tools/`)
 - **[2026 OpenRouter Alternatives Matrix (`0.1x` Prompt Caching, `0%` Fee & Native `/v1/messages` + `/v1/responses`)](./docs/openrouter-alternatives-0.1x-prompt-caching.md)**
-- **[How to Pay for Anthropic Claude 5.5, OpenAI GPT-6.2 & Gemini 4 APIs with Crypto (USDT) or Alipay (2026 TCO Analysis)](./docs/pay-anthropic-openai-api-crypto-usdt.md)**
+- **[How to Pay for Anthropic Claude 5.5, OpenAI GPT-6.3 & Gemini 4 APIs with Crypto (USDT) or Alipay (2026 TCO Analysis)](./docs/pay-anthropic-openai-api-crypto-usdt.md)**
+- **[Ready-to-Import n8n Persian Multi-Model Telegram AI & 4K Product Image Bot (`workflows/n8n-persian-telegram-ai-4k-bot.json`)](./workflows/n8n-persian-telegram-ai-4k-bot.json)** ([Step-by-step Persian HTML5 guide](https://amdmsz.github.io/fa/n8n-persian-telegram-ai-bot.html))
 - **[Zero-Dependency OpenAI-Compatible Connectivity & Stream Checker (`tools/api-check/api_check.py`)](./tools/api-check/README.md)** ([Русский](./tools/api-check/README.ru.md) · [فارسی](./tools/api-check/README.fa.md))
-- **[Русское руководство для разработчиков (`README.ru.md`)](./README.ru.md)** · **[Русский хаб (`amdmsz.github.io/ru`)](https://amdmsz.github.io/ru/)**
-- **[راهنمای جامع مهندسی فارسی (`README.fa.md`)](./README.fa.md)** · **[مرکز مهندسی فارسی (`amdmsz.github.io/fa`)](https://amdmsz.github.io/fa/)**
+- **[Русское руководство (`README.ru.md`)](./README.ru.md)** · **[Русский хаб (`amdmsz.github.io/ru`)](https://amdmsz.github.io/ru/)**: [GPT-6.3 Astra в РФ](https://amdmsz.github.io/ru/gpt-6-3-astra-russia-api.html) · [Сравнение шлюзов РФ 2026](https://amdmsz.github.io/ru/ai-api-gateways-russia-comparison-2026.html) · [B2B Апстрим Telegram-ботов](https://amdmsz.github.io/ru/telegram-bot-b2b-llm-upstream.html)
+- **[راهنمای جامع مهندسی فارسی (`README.fa.md`)](./README.fa.md)** · **[مرکز مهندسی فارسی (`amdmsz.github.io/fa`)](https://amdmsz.github.io/fa/)**: [GPT-6.3 Astra در ایران](https://amdmsz.github.io/fa/gpt-6-3-astra-iran-api.html) · [مقایسه درگاه‌های ایران ۲۰۲۶](https://amdmsz.github.io/fa/iran-ai-api-gateways-comparison-2026.html) · [ربات تلگرام n8n + 4K](https://amdmsz.github.io/fa/n8n-persian-telegram-ai-bot.html)
 
 ---
 
@@ -54,10 +55,10 @@ Add to `~/.claude/settings.json` (**critical**: set root `https://byesu.com` wit
 
 ### B. OpenAI Codex CLI (Native `/v1/responses`) & `/v1/chat/completions`
 
-Configure `~/.codex/config.toml` with `wire_api = "responses"` for `gpt-6.2-sol`:
+Configure `~/.codex/config.toml` with `wire_api = "responses"` for Day-1 **`gpt-6.3-astra`** (`1.05M` context, `0.05x` cached input reads):
 
 ```toml
-model = "gpt-6.2-sol"
+model = "gpt-6.3-astra"
 model_provider = "byesu"
 
 [model_providers.byesu]
@@ -127,10 +128,10 @@ Text and coding models bill pay-as-you-go per token at a **fraction of official 
 | Provider | December 2026 Flagship Model IDs | Protocol & Billing Notes |
 | --- | --- | --- |
 | **Anthropic** | `claude-opus-5-5`, `claude-fable-5-2`, `claude-sonnet-5-5`, `claude-haiku-5-5` | Native `/v1/messages` + `/v1/messages/count_tokens` & `/v1`; preserves `thinking.signature` and `0.1x` `cache_control` reads |
-| **OpenAI** | `gpt-6.2-sol`, `gpt-6.2-astra`, `gpt-6.1-sol`, `gpt-6-astra`, `gpt-6-luna` | Native `/v1/responses` (`reasoning.mode: "pro"`) & `/v1/chat/completions`; automatic prefix cache reads down to `0.1x` |
-| **Google** | `gemini-4-carbon`, `gemini-4-neon`, `gemini-4-argon`, `gemini-3.8-flash` | Served directly on default `auto` group; 1M+ multimodal context, pay-as-you-go relative multipliers |
-| **xAI / DeepSeek / Zhipu / Moonshot** | `grok-4.7`, `deepseek-v4-pro`, `deepseek-v4.1-flash`, `glm-5.3`, `kimi-k3` | `grok-4.7` & `deepseek-v4-*` run on `auto`; create tokens in `Glm` or `Kimi` groups for `glm-5.3` / `kimi-k3` |
-| **4K Image Generation (`media` group)** | `gemini-3.1-flash-image-ultra` (`$0.007`/img), `gemini-nano-banana-2.1-ultra` (`$0.008`/img), `gpt-image-2.5` / `gpt-image-2.6` / `gemini-3.0-pro-image-ultra` (`$0.009`/img), `gemini-nano-banana-3-ultra` (`$0.010`/img) | **Flat `$0.007–$0.010/image` across 1K, 2K, and 4K** (verified 2026-12-12; `media / media-gen` token group required); failed image requests are generally not billed (contact live support if an errored call is charged) |
+| **OpenAI** | **`gpt-6.3-astra`** (Day-1, **`0.05x`** cache), `gpt-6.2-sol`, `gpt-6.2-astra`, `gpt-6.1-sol`, `gpt-6-luna` | Native `/v1/responses` (`reasoning.effort: "low".."xhigh"`) & `/v1/chat/completions`; `1.05M` context & automatic prefix cache reads down to `0.05x` |
+| **Google** | `gemini-4-neon`, `gemini-4-hydrogen-xhigh`, `gemini-4-carbon`, `gemini-3.8-flash` | Served directly on default `auto` routing key; 1M+ multimodal context, pay-as-you-go relative multipliers |
+| **xAI / DeepSeek / Zhipu / Moonshot** | `grok-4.7`, `deepseek-v4-pro`, `deepseek-v4.1-flash` (`211.0 tok/s`), `glm-5.3`, `kimi-k3` | High-throughput streaming & agent execution on unified balance |
+| **4K Image Generation** | `gemini-3.1-flash-image-ultra` (`$0.007`/img), `gemini-nano-banana-2.1-ultra` (`$0.008`/img), `gpt-image-2.5` / `gpt-image-2.6` / `gemini-3.0-pro-image-ultra` (`$0.009`/img), `gemini-nano-banana-3-ultra` (`$0.010`/img) | **Flat `$0.007–$0.010/image` across 1K, 2K, and 4K** (verified 2026-12-12) via `/v1/images/generations`; failed image requests are generally not billed |
 
 ### Urgent Shutdown & Auto-Reroute Schedule (Dec 2026 – Jan 2027)
 
@@ -273,10 +274,10 @@ LLM_API_KEY=sk-YOUR_TOKEN uvx --from git+https://github.com/amdmsz/llm-latency@v
 | 厂商 | 2026-12 主力模型 ID | 协议支持与计费说明 |
 | --- | --- | --- |
 | **Anthropic** | `claude-opus-5-5`、`claude-fable-5-2`、`claude-sonnet-5-5`、`claude-haiku-5-5` | 原生支持 `/v1/messages`、`/v1/messages/count_tokens` 与 `/v1`；保留 `thinking.signature` 签名与 `cache_control`（缓存读取 `0.1x`） |
-| **OpenAI** | `gpt-6.2-sol`、`gpt-6.2-astra`、`gpt-6.1-sol`、`gpt-6-astra`、`gpt-6-luna` | 原生支持 `/v1/responses`（含 `reasoning.mode: "pro"`）与 `/v1/chat/completions`；自动前缀缓存读取低至 `0.1x` |
-| **Google** | `gemini-4-carbon`、`gemini-4-neon`、`gemini-4-argon`、`gemini-3.8-flash` | 默认 `auto` 分组直调；支持超长上下文与多模态推理，按量透明倍率计费 |
-| **xAI / DeepSeek / 智谱 / 月之暗面** | `grok-4.7`、`deepseek-v4-pro`、`deepseek-v4.1-flash`、`glm-5.3`、`kimi-k3` | `grok-4.7` / `deepseek-v4-*` 在 `auto` 分组直调；`glm-5.3` 与 `kimi-k3` 分别在 `Glm` / `Kimi` 分组创建令牌 |
-| **4K 图像生成（`media` 分组）** | `gemini-3.1-flash-image-ultra`（`$0.007`/张）、`gemini-nano-banana-2.1-ultra`（`$0.008`/张）、`gpt-image-2.5` / `gpt-image-2.6` / `gemini-3.0-pro-image-ultra`（`$0.009`/张）、`gemini-nano-banana-3-ultra`（`$0.010`/张） | **1K / 2K / 4K 分辨率同价**（2026-12-12 核对）；需在 `media / media-gen` 分组创建令牌，图像失败请求一般不计费（如有异常可联系在线客服） |
+| **OpenAI** | **`gpt-6.3-astra`**（Day-1 首发，缓存读取 **`0.05x`**）、`gpt-6.2-sol`、`gpt-6.2-astra`、`gpt-6.1-sol`、`gpt-6-luna` | 原生支持 `/v1/responses` 与 `/v1/chat/completions`；`1.05M` 上下文与自动前缀缓存读取低至 `0.05x` |
+| **Google** | `gemini-4-neon`、`gemini-4-hydrogen-xhigh`、`gemini-4-carbon`、`gemini-3.8-flash` | 默认 `auto` 路由直调；支持超长上下文与多模态推理，按量透明倍率计费 |
+| **xAI / DeepSeek / 智谱 / 月之暗面** | `grok-4.7`、`deepseek-v4-pro`、`deepseek-v4.1-flash`（`211.0 tok/s`）、`glm-5.3`、`kimi-k3` | 统一余额高吞吐流式生成与多模型路由 |
+| **4K 图像生成** | `gemini-3.1-flash-image-ultra`（`$0.007`/张）、`gemini-nano-banana-2.1-ultra`（`$0.008`/张）、`gpt-image-2.5` / `gpt-image-2.6` / `gemini-3.0-pro-image-ultra`（`$0.009`/张）、`gemini-nano-banana-3-ultra`（`$0.010`/张） | **1K / 2K / 4K 分辨率同价**（2026-12-12 核对）；通过 `/v1/images/generations` 统一余额调用，图像失败请求一般不计费 |
 
 ### 2. 紧急停服迁移（2026-12-11 OpenAI 硬停服 & 2026-12-15 Google 自动改路由）
 

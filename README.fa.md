@@ -1,22 +1,25 @@
 <div dir="rtl">
 
-# راهنمای جامع مهندسی درگاه دوپروتکلی API هوش مصنوعی (۲۰۲۶): کلود ۵.۵ (`/v1/messages`)، GPT-6.2 (`/v1/responses`)، کش ۰.۱ برابر و شارژ تتر بدون کارت ارزی
+# راهنمای جامع مهندسی درگاه دوپروتکلی API هوش مصنوعی (۲۰۲۶-۱۲-۱۲): مدل روز اول `GPT-6.3 Astra` (کش `0.05x`)، کلود ۵.۵ (`/v1/messages`)، ربات تلگرام 4K در n8n و شارژ مستقیم تتر ۰٪
 
 [English Guide (`README.md`)](./README.md) · [中文完整指南 (`README.md#zh`)](./README.md#zh) · [Русское руководство (`README.ru.md`)](./README.ru.md) · **راهنمای فارسی**
 
 > **نکات کلیدی فنی (بروزرسانی ۱۲ دسامبر ۲۰۲۶)**:
-> - **معماری دوپروتکلی بومی (`byesu.com/fa`)**: پشتیبانی مستقیم و بدون ترجمه مخرب از پروتکل بومی Anthropic (`POST /v1/messages` و `POST /v1/messages/count_tokens` با حفظ کامل امضای رمزنگاری `thinking.signature` و نقاط `cache_control`) و پروتکل بومی OpenAI (`POST /v1/responses` و `POST /v1/chat/completions`) برای مدل‌های **Claude 5.5، GPT-6.2، Gemini 4، Grok 4.7، DeepSeek V4، GLM-5.3، Kimi K3** و تولید تصویر 4K.
-> - **فرمول ضرایب نسبی شفاف و کارمزد ۰٪ شارژ**: مدل‌های متنی و کدنویسی صرفاً به‌صورت مصرفی (Pay-as-you-go) و به کسری از لیست قیمت رسمی سازندگان با یک فرمول یکپارچه (**۱ برابر ورودی · ۵ برابر خروجی · ۰.۱ برابر خواندن کش پرامپت · ۰.۵ برابر Batch ناهمگام**) محاسبه می‌شوند؛ بدون اشتراک ماهانه (`$0/mo`) و با **کارمزد ۰٪ پلتفرم در زمان شارژ** (در مقایسه با کارمزد ۵.۵٪ تا ۸٪ در OpenRouter).
-> - **شارژ آن‌چین تتر (USDT) از حداقل ۱ دلار بدون کارت بانکی بین‌المللی**: پشتیبانی از شبکه **TON** (~۱۵ ثانیه با درج Memo)، آدرس اختصاصی دائمی `0x` در **Arbitrum One / BSC / ERC-20** (بدون نیاز به Memo در ۱۵ تا ۶۰ ثانیه) و درگاه **TRC-20** در **[byesu.com/fa](https://byesu.com/fa)**.
-> - **تله‌متری عمومی ترافیک واقعی با مجوز CC BY 4.0 (`55` مدل، حداقل `500` درخواست در هر مدل)**: انتشار هفتگی داده‌های `TTFT p50/p95` و سرعت خروجی `tok/s` در **[byesu.com/benchmarks/fa](https://byesu.com/benchmarks/fa)** (`claude-opus-5-5` برابر `1.86 s` p50 / `5.17 s` p95؛ `gpt-6.2-sol` برابر `4.30 s` p50 / `19.59 s` p95؛ `deepseek-v4.1-flash` با سرعت `204.8 tok/s`).
-> - **ابزارهای متن‌باز تشخیص و ممیزی ۵ مرحله‌ای**: اسکریپت محلی بدون وابستگی **[`tools/api-check/api_check.py`](./tools/api-check/README.fa.md)** (`۱۱ از ۱۱` تست آفلاین)، ممیز ۵ مرحله‌ای **[`amdmsz/llm-latency v0.5.0`](https://github.com/amdmsz/llm-latency)** و سرور رسمی رجیستری MCP به شناسه **[`io.github.amdmsz/byesu-mcp v0.6.1`](https://github.com/amdmsz/byesu-mcp)** (دارای ۱۵ ابزار خواندنی).
+> - **معماری دوپروتکلی بومی + کنسول ۸ زبانه بومی (شامل `فارسی` راست‌به‌چپ [`byesu.com/fa`](https://byesu.com/fa?aff=RULP&lang=fa) و `Русский`)**: پشتیبانی مستقیم و بدون ترجمه مخرب از پروتکل بومی Anthropic (`POST /v1/messages` و `POST /v1/messages/count_tokens` با حفظ کامل امضای رمزنگاری `thinking.signature` و نقاط `cache_control`) و پروتکل بومی OpenAI (`POST /v1/responses` و `POST /v1/chat/completions`) برای پرچم‌دار روز اول **`gpt-6.3-astra` (کانتکست `1.05M` توکن)**، **Claude 5.5، GPT-6.2، Gemini 4، Grok 4.7، DeepSeek V4، GLM-5.3، Kimi K3** و تولید تصویر 4K.
+> - **فرمول ضرایب نسبی شفاف (کش `0.05x` و `0.1x`) و کارمزد ۰٪ شارژ**: مدل‌های متنی و کدنویسی صرفاً به‌صورت مصرفی با جدول ضرایب شفاف (**۱ برابر ورودی · ۵ برابر خروجی · ۰.۱ برابر خواندن کش کلود · ۰.۰۵ برابر خواندن کش `gpt-6.3-astra` · ۰.۵ برابر Batch ناهمگام**) بدون مارکاپ `+15%–30%` واسطه‌های محلی محاسبه می‌شوند؛ بدون اشتراک ماهانه (`$0/mo`) و با **کارمزد ۰٪ پلتفرم در زمان شارژ**.
+> - **شارژ آن‌چین تتر (USDT) از حداقل ۱ دلار بدون کارت بانکی بین‌المللی**: پشتیبانی از آدرس اختصاصی دائمی `0x` در **BSC (BEP-20) / Arbitrum One / ERC-20** (بدون نیاز به Memo در ۱۵ تا ۶۰ ثانیه، قابل برداشت مستقیم از صرافی‌های داخلی)، شبکه **TON** (~۱۵ ثانیه با درج Memo) و درگاه **TRC-20** در **[byesu.com/fa](https://byesu.com/fa?aff=RULP&lang=fa)**.
+> - **تله‌متری عمومی ترافیک واقعی با مجوز CC BY 4.0 (`2026-12-12`)**: انتشار هفتگی داده‌های `TTFT p50/p95`، دسترس‌پذیری ۷ روزه و سرعت خروجی `tok/s` در **[byesu.com/benchmarks/fa](https://byesu.com/benchmarks/fa?aff=RULP&lang=fa)** (`claude-opus-5-5` با دسترس‌پذیری ۷ روزه `99.97%` و `1.86 s` p50؛ `gpt-6.2-sol` برابر `4.30 s` p50؛ `deepseek-v4.1-flash` با سرعت `211.0 tok/s`).
+> - **ورک‌فلو آماده ربات تلگرام n8n + ابزارهای متن‌باز ممیزی**: فایل آماده ایمپورت **[`workflows/n8n-persian-telegram-ai-4k-bot.json`](./workflows/n8n-persian-telegram-ai-4k-bot.json)** (ربات تلگرام چندمدلی فارسی + تولید عکس محصول 4K با `$0.007`)، اسکریپت تست ۱۵ ثانیه‌ای **[`tools/api-check/api_check.py`](./tools/api-check/README.fa.md)**، ممیز ۵ مرحله‌ای **[`amdmsz/llm-latency v0.5.0`](https://github.com/amdmsz/llm-latency)** و سرور رسمی MCP **[`io.github.amdmsz/byesu-mcp v0.6.1`](https://github.com/amdmsz/byesu-mcp)**.
 
-### مشخصات فنی تک‌موضوعی به زبان فارسی (`amdmsz.github.io/fa`)
+### مشخصات فنی تک‌موضوعی به زبان فارسی (`amdmsz.github.io/fa` — بروزرسانی ۲۰۲۶-۱۲-۱۲)
+- **[دسترسی Day-1 به API مدل GPT-6.3 Astra در ایران بدون کارت ارزی: کانتکست ۱.۰۵ میلیون توکن، کش ۰.۰۵×، Codex CLI و Cursor با تتر ۰٪](https://amdmsz.github.io/fa/gpt-6-3-astra-iran-api.html)**
+- **[مقایسه فنی درگاه‌های API هوش مصنوعی برای توسعه‌دهندگان ایرانی در ۲۰۲۶ (`AvalAI`، `IranRouter`، `1xAi`، `Hormouz AI`، `OpenRouter` و `Byesu`)](https://amdmsz.github.io/fa/iran-ai-api-gateways-comparison-2026.html)**
+- **[آموزش ساخت ربات تلگرام هوش مصنوعی و تولید تصویر 4K ($0.007) با n8n + دانلود مستقیم فایل JSON آماده](https://amdmsz.github.io/fa/n8n-persian-telegram-ai-bot.html)** ([فایل ورک‌فلو در این مخزن](./workflows/n8n-persian-telegram-ai-4k-bot.json))
 - **[مرکز مهندسی متن‌باز API هوش مصنوعی (نمای کلی فارسی)](https://amdmsz.github.io/fa/)**
-- **[راهنمای جامع دسترسی و شارژ API کلود ۵.۵، GPT-6.2 و جمینای ۴ با تتر (USDT TRC-20 / TON / Arbitrum) از ۱ دلار](https://amdmsz.github.io/fa/llm-api-usdt-tether-guide/)**
-- **[آموزش عملی اتصال API و تولید تصویر 4K ($0.007–$0.01) به n8n، Dify و ربات تلگرام + Strict JSON Schema](https://amdmsz.github.io/fa/n8n-dify-telegram-ai-workflow/)**
+- **[راهنمای جامع دسترسی و شارژ API با تتر (USDT BSC / Arbitrum / TON / TRC-20) از ۱ دلار](https://amdmsz.github.io/fa/llm-api-usdt-tether-guide/)**
+- **[آموزش اتصال API و تولید تصویر 4K ($0.007–$0.01) به n8n، Dify و Strict JSON Schema](https://amdmsz.github.io/fa/n8n-dify-telegram-ai-workflow/)**
 - **[تنظیم حرفه‌ای Claude Code، Cursor و Cline با ANTHROPIC_BASE_URL و کش ۰.۱ برابر](https://amdmsz.github.io/fa/claude-code-cursor-persian-setup/)**
-- **[مقایسه معماری درگاه‌های API هوش مصنوعی در ۲۰۲۶ و پروتکل تست ۵ مرحله‌ای فیک‌استریمینگ](https://amdmsz.github.io/fa/llm-api-gateway-comparison-fa/)**
+- **[مقایسه معماری درگاه‌ها و پروتکل تست ۵ مرحله‌ای فیک‌استریمینگ](https://amdmsz.github.io/fa/llm-api-gateway-comparison-fa/)**
 - **[ابزار خط فرمان بررسی امن اتصال `tools/api-check` (راهنمای فارسی)](./tools/api-check/README.fa.md)**
 
 ---
@@ -45,12 +48,12 @@
 
 ### ب) OpenAI Codex CLI (پروتکل بومی `/v1/responses`)، Cursor و n8n (همراه با `/v1`)
 
-پیکربندی `~/.codex/config.toml` برای مدل استدلالی `gpt-6.2-sol`:
+پیکربندی `~/.codex/config.toml` برای پرچم‌دار روز اول **`gpt-6.3-astra`** (کانتکست `1.05M` و خواندن کش `0.05x`):
 
 </div>
 
 ```toml
-model = "gpt-6.2-sol"
+model = "gpt-6.3-astra"
 model_provider = "byesu"
 
 [model_providers.byesu]
@@ -89,10 +92,10 @@ python3 api_check.py --base-url https://byesu.com/v1 --model claude-sonnet-5-5 -
 | خانواده مدل | شناسه‌های فعال در API (۲۰۲۶-۱۲) | پروتکل و مدل قیمت‌گذاری |
 | --- | --- | --- |
 | **Anthropic Claude 5.5** | `claude-opus-5-5`، `claude-fable-5-2`، `claude-sonnet-5-5`، `claude-haiku-5-5` | بومی `/v1/messages`، `count_tokens` و `/v1`؛ حفظ `thinking.signature` و خواندن کش `0.1x` |
-| **OpenAI GPT-6.2 / 6.1** | `gpt-6.2-sol`، `gpt-6.2-astra`، `gpt-6.1-sol`، `gpt-6-astra`، `gpt-6-luna` | بومی `/v1/responses` (`reasoning.mode: "pro"`) و `/v1/chat/completions`؛ کش خودکار پیشوند تا `0.1x` |
-| **Google Gemini 4** | `gemini-4-neon` (`6.55 s` p50)، `gemini-4-carbon` (`14.21 s` p50)، `gemini-3.8-flash` | گروه پیش‌فرض `auto`؛ زمینه ۱ میلیون توکن با ضرایب نسبی شفاف |
-| **xAI / DeepSeek / Zhipu / Moonshot** | `grok-4.7`، `deepseek-v4-pro`، `deepseek-v4.1-flash` (`204.8 tok/s`)، `glm-5.3`، `kimi-k3` | مدل‌های Grok و DeepSeek در گروه `auto`؛ برای `glm-5.3` و `kimi-k3` توکن گروه `Glm` / `Kimi` بسازید |
-| **تولید تصویر 4K/8K (گروه `media`)** | `gemini-3.1-flash-image-ultra` (`$0.007`)، `gemini-nano-banana-2.1-ultra` (`$0.008`)، `gpt-image-2.6` / `gpt-image-2.5` / `gemini-3.0-pro-image-ultra` (`$0.009`)، `gemini-nano-banana-3-ultra` (`$0.010` تا 8K) | **نرخ ثابت دلاری به ازای هر تصویر در 1K/2K/4K** (نیازمند کلید گروه `media`)؛ درخواست‌های ناموفق تصویر عموماً هزینه‌ای کسر نمی‌کنند |
+| **OpenAI GPT-6.3 / 6.2** | **`gpt-6.3-astra`** (Day-1، کش **`0.05x`**)، `gpt-6.2-sol`، `gpt-6.2-astra`، `gpt-6.1-sol`، `gpt-6-luna` | بومی `/v1/responses` (`reasoning.effort: "low".."xhigh"`) و `/v1/chat/completions`؛ کانتکست `1.05M` و کش خودکار پیشوند تا `0.05x` |
+| **Google Gemini 4** | `gemini-4-neon` (`6.55 s` p50)، `gemini-4-hydrogen-xhigh`، `gemini-4-carbon` (`14.21 s` p50) | کلید پیش‌فرض `auto`؛ زمینه ۱ میلیون توکن با ضرایب نسبی شفاف |
+| **xAI / DeepSeek / Zhipu / Moonshot** | `grok-4.7`، `deepseek-v4-pro`، `deepseek-v4.1-flash` (`211.0 tok/s`)، `glm-5.3`، `kimi-k3` | استریم پرسرعت توکن برای ایجنت‌ها و ربات‌های تلگرام پرترافیک |
+| **تولید تصویر 4K/8K** | `gemini-3.1-flash-image-ultra` (`$0.007`)، `gemini-nano-banana-2.1-ultra` (`$0.008`)، `gpt-image-2.6` / `gpt-image-2.5` / `gemini-3.0-pro-image-ultra` (`$0.009`)، `gemini-nano-banana-3-ultra` (`$0.010` تا 8K) | **نرخ ثابت دلاری به ازای هر تصویر در 1K/2K/4K** روی همان موجودی واحد کلید `auto`؛ درخواست‌های ناموفق تصویر عموماً هزینه‌ای کسر نمی‌کنند |
 
 ### مهلت‌های حیاتی مهاجرت مدل‌ها (دسامبر ۲۰۲۶ – ژانویه ۲۰۲۷)
 - **۱۱ دسامبر ۲۰۲۶ (اعمال‌شده — خطای `HTTP 404` در OpenAI)**: مدل‌های `gpt-5`، `gpt-5-mini`، `o3` و `o3-pro` خاموش شدند &larr; مهاجرت به **`gpt-6.2-sol`** و **`gpt-6.1-sol`** (جایگزینی پارامتر قدیمی `max_tokens` با `max_completion_tokens` یا `max_output_tokens`).
